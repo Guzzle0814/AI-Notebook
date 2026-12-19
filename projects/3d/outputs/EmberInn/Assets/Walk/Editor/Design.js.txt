@@ -1,0 +1,401 @@
+// Coordinates are in metres, Z up. Convert to Unity at export.
+const fs=require('fs')
+let seed=176,R=()=> (seed=seed*16807%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)]
+const {sin:S,cos:C,PI:p,hypot:H,abs:A}=Math,tau=p*2,up=[0,0,1],front=[0,-1,0]
+const add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,t)=>a.map(x=>x*t),sub=(a,b)=>add(a,mul(b,-1)),dot=(a,b)=>a.reduce((r,x,i)=>r+x*b[i],0),unit=a=>mul(a,1/(H(...a)||1)),cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u]
+let store={},bounds=[],lights=[],group='Floor',origin=[0,0,0],ang=0
+function rot([x,y,z],a){return [x*C(a)-y*S(a),y*C(a)+x*S(a),z]}
+function tr(a){return add(origin,rot(a,ang))}
+function local(x,y,z,a,cb){let o=origin,r=ang;origin=tr([x,y,z]);ang+=a;cb();origin=o;ang=r}
+function hit(x,y,z,w,d,h,round=false){let [X,Y,Z]=tr([x,y,z]);bounds.push({name:group,x:X,y:Z,z:Y,w,d,h,round,angle:-ang*180/p})}
+function light(x,y,z,color,intensity,range,shadow=false,glow=0,motion=0){let [X,Y,Z]=tr([x,y,z]);lights.push({x:X,y:Z,z:Y,color,intensity,range,shadow,glow,motion})}
+const timber='68402eW',oak='a65c31W',honey='c77b40W',walnut='482732W',chest='84422aW',ebony='2d1b24W',brass='d89844M',bronze='92512cM',iron='413543M',black='211922',milk='ffe3a9',red='9d2537F',wine='601d32F',jade='186665F',blue='163b49F',gem='41c2adM',fire='ffbe45E',warm='ffed9bE'
+let wood=()=>pick(['985132W','af6a3aW','8e472aW','a35a36W','b56a42W']),stone=()=>pick(['816568S','725968S','9b7b72S','655564S','8a7470S'])
+function face(v,c,out,axis){
+ let n=unit(cross(sub(v[1],v[0]),sub(v[2],v[0])))
+ if(H(...n)<.1)return
+ if(out&&dot(n,out)<0){v=v.slice().reverse();n=mul(n,-1)}
+ let u=axis||unit(A(n[2])>.88?cross([0,1,0],n):cross(up,n)),b=cross(n,u)
+ n=rot(n,ang)
+ let arr=store[group]??=[],color=parseInt(c.slice(0,6),16),style=({W:1,M:2,F:3,S:4,E:5,L:6,G:7,B:8})[c[6]]||0
+ let pts=v.map(q=>{let [x,y,z]=tr(q);return [x,z,y,n[0],n[2],n[1],dot(q,u),dot(q,b),color,style]})
+ for(let j=2;j<v.length;j++)arr.push(...pts[0],...pts[j-1],...pts[j])
+}
+function box(x,y,z,w,d,h,c,r=.012,a=0){
+ if(a)return local(x,y,z,a,()=>box(0,0,0,w,d,h,c,r))
+ let half=[w/2,d/2,h/2];r=Math.min(r,...half.map(k=>k*.65))
+ function Q(i,j,k,f,g,l,ext){let q=[x,y,z];q[i]+=f*(half[i]-(ext==i?0:r));q[j]+=g*(half[j]-(ext==j?0:r));q[k]+=l*(half[k]-(ext==k?0:r));return q}
+ let dirs=[[1,0,0],[0,1,0],up]
+ for(let i=0;i<3;i++){let j=(i+1)%3,k=(i+2)%3
+ for(let s of [-1,1]){
+ let q=(f,g,e=i)=>Q(i,j,k,s,f,g,e)
+ face([q(1,1),q(-1,1),q(-1,-1),q(1,-1)],c,mul(dirs[i],s),half[j]>half[k]?dirs[j]:dirs[k])
+ if(r)for(let t of [-1,1]){
+ face([q(t,1),q(t,-1),q(t,-1,j),q(t,1,j)],c,mul(dirs[i],s),dirs[k])
+ if(i==0)for(let l of [-1,1])face([q(t,l),q(t,l,j),q(t,l,k)],c,mul(dirs[i],s))
+ }
+ }}
+}
+function beam(a,b,r,c,n=8,t=1){
+ let dir=unit(sub(b,a)),e=mul(unit(cross(dir,A(dir[2])>.95?[0,1,0]:up)),r),f=cross(dir,e)
+ let P=i=>add(mul(e,C((i+.5)*tau/n)),mul(f,S((i+.5)*tau/n))),q=[],s=[]
+ for(let i=0;i<n;i++){let v=P(i),w=P(i+1);q.push(add(a,v));s.push(add(b,mul(v,t)));face([add(a,v),add(a,w),add(b,mul(w,t)),add(b,mul(v,t))],c,v,dir)}
+ face(q,c,mul(dir,-1));face(s,c,dir)
+}
+function lathe(x,y,z,pr,c,n=16){
+ let P=(i,[h,r])=>[x+r*C(tau*i/n),y+r*S(tau*i/n),z+h]
+ for(let j=1;j<pr.length;j++)for(let i=0;i<n;i++){
+ let a=pr[j-1],b=pr[j],v=[P(i,a),P(i+1,a),P(i+1,b),P(i,b)]
+ face(v,b[2]||c,undefined,Math.abs(a[0]-b[0])>.001?up:null)}
+ for(let j of [0,pr.length-1])if(pr[j][1]>.0001)face(Array.from({length:n},(_,i)=>P(i,pr[j])),c,mul(up,j?1:-1))
+}
+function cyl(x,y,z,r,h,c,n=16,t=1){lathe(x,y,z,[[0,r],[h,r*t]],c,n)}
+function orb(x,y,z,w,d,h,c,n=10){let P=(i,j)=>[x+w*C(i*tau/n)*C(j*p/6),y+d*S(i*tau/n)*C(j*p/6),z+h*S(j*p/6)];for(let i=0;i<n;i++)for(let j=-3;j<3;j++)face([P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)],c)}
+function loop(x,y,z,r,r2,th,c,n=14,flat=false,start=0,end=tau){let P=i=>{let a=start+i*(end-start)/n;return flat?[x+r*C(a),y+r2*S(a),z]:[x+r*C(a),y,z+r2*S(a)]};for(let i=0;i<n;i++)beam(P(i),P(i+1),th,c,6)}
+function pin(x,y,z,r=.022,c=brass){beam([x,y,z],[x,y-.018,z],r,c,8,.76)}
+function star(x,y,z,r,c){for(let i=0;i<8;i++){let P=j=>[x+C(j*p/4)*r*(j%2?.25:.74),y,z+S(j*p/4)*r*(j%2?.25:1)];face([[x,y,z],P(i),P(i+1)],c,front)}}
+function bottle(x,y,z,s=1){
+ let c=pick(['197569B','205147B','833144B','2a6774B','a45122B','448448B']),r=(.052+R()*.031)*s,h=(.22+R()*.16)*s
+ lathe(x,y,z,[[0,r*.84],[.013,r],[h*.56,r],[h*.65,r*.87],[h*.74,r*.44],[h*.84,r*.36],[h*.95,r*.36],[h*.96,r*.47],[h,r*.46]],c,12)
+ cyl(x,y,z+h,r*.34,.022,oak,10)
+ cyl(x,y,z+h*.79,r*.414,h*.059,brass)
+ if(R()<.8){cyl(x,y,z+h*.14,r*1.018,h*.31,pick(['ebbf82','e8d6a3','cf915b']));pin(x,y-r*1.027,z+h*.295,.025*s,red)}
+}
+function mug(x,y,z,a=0){local(x,y,z,a,()=>{
+ lathe(0,0,0,[[0,.078],[.015,.086],[.165,.081],[.18,.075]],oak,12)
+ for(let h of [.013,.142])cyl(0,0,h,.088,.019,bronze,12)
+ for(let i=0;i<12;i++){let t=i*tau/12;beam([.086*C(t),.086*S(t),.023],[.081*C(t),.081*S(t),.15],.002,walnut,4)}
+ loop(.078,0,.098,.069,.064,.014,brass,9,false,-p/2,p/2)
+ cyl(0,0,.173,.077,.009,'f6dbad')
+ for(let i=0;i<6;i++)orb(.043*C(i),.043*S(i),.182,.032,.031,.01+R()*.016,milk,7)
+})}
+function candle(x,y,z,h=.23,lit=false){
+ lathe(x,y,z,[[0,.098],[.024,.095],[.043,.04],[.074,.035],[.09,.062]],brass)
+ cyl(x,y,z+.09,.044,h,milk)
+ for(let i=0;i<6;i++)orb(x+.04*C(i),y+.04*S(i),z+h+.07,.009,.009,R()*.08,milk,6)
+ cyl(x,y,z+.09+h,.006,.033,black,6)
+ lathe(x,y,z+.11+h,[[0,.008],[.026,.023],[.059,.016],[.104,.001]],warm,8)
+ if(lit)light(x,y,z+.18+h,'ffb450',1.15,1.85,false,.34,.07)
+}
+function plates(x,y,z,n=1){for(let i=0;i<n;i++)lathe(x,y,z+.026*i,[[0,.108],[.012,.14],[.04,.184],[.044,.184,brass],[.047,.17],[.025,.134]],'e9c093',22)}
+function bread(x,y,z){orb(x,y,z+.078,.14,.098,.072,'d58131S',14);for(let i=-1;i<=1;i++)orb(x+.06*i,y,z+.136-.009*A(i),.016,.055,.011,'ffca77',8)}
+
+function plant(x,y,z,s=1){
+ lathe(x,y,z,[[0,.11*s],[.04*s,.15*s],[.2*s,.18*s],[.26*s,.13*s],[.28*s,.144*s],[.31*s,.146*s]],'a55236S')
+ cyl(x,y,z+.21*s,.174*s,.024*s,brass)
+ for(let i=0;i<23;i++){
+ let a=R()*tau,m=R()*.32*s,h=(.31+R()*.56)*s,q=[x,y,z+.26*s],u=[x+C(a)*m,y+S(a)*m,z+h],mid=add(mul(add(q,u),.5),[0,0,.14*s]),v=[-.055*S(a)*s,.055*C(a)*s,0]
+ for(let sign of [-1,1])for(let w of [up,mul(up,-1)]){let l=add(mid,mul(v,sign)),c=pick(['427246','638842','89a840','245c42']);face([q,l,add(mid,[0,0,.024*s])],c,w);face([u,l,add(mid,[0,0,.024*s])],c,w)}
+ }
+}
+hit(0,0,-.12,12,10,.24)
+box(0,0,-.185,12,10,.2,ebony)
+for(let j=0;j<34;j++){
+ let x=-6,y=-5+(j+.5)*10/34
+ while(x<5.999){let w=Math.min(12/6+R()*2,6-x);if(6-x-w<.55)w=6-x
+ box(x+w/2,y,-.052,w-.005,.289,.105,wood(),.006)
+ for(let X of [x+.046,x+w-.046])for(let s of [-1,1])cyl(X,y+s*.09,.0005,.011,.002,iron,7)
+ x+=w}}
+group='Cedar vault'
+for(let i=-20;i<20;i++)box(.3*(i+.5),0,4.53,.296,10,.21,pick([timber,walnut,chest]))
+for(let i=-2;i<=2;i++){
+ let y=2.17*i;box(0,y,4.24,12,.26,.38,timber,.029);box(0,y,4.05,12,.28,.061,walnut)
+ for(let x of [-5.55,5.55,-1.55,1.55])box(x,y,4.23,.14,.29,.44,bronze)
+ for(let s of [-1,1])beam([s*5.87,y,3],[s*4.52,y,4.19],.155,chest,4)
+}
+for(let x of [-4,-1.55,1.55,4])box(x,0,4.35,.16,10,.19,oak)
+function wall(l){
+ hit(0,.04,2.25,l,.36,4.5)
+ box(0,.03,2.22,l,.25,4.5,'d4935cS')
+ for(let i=0;i<l*4;i++)box(-l/2+(i+.5)*.25,-.105,.62,.246,.098,1.25,pick([timber,chest,oak]))
+ for(let [z,h,d,c] of [[.15,.27,.24,walnut],[.29,.04,.23,honey],[1.2,.16,.25,timber],[1.313,.08,.32,oak],[3.94,.21,.31,walnut],[3.78,.06,.22,oak]])box(0,-.117,z,l,d,h,c)
+ for(let x of [-l/2,-l/4,0,l/4,l/2]){
+ box(x,-.154,2.2,.255,.34,4.4,timber,.026)
+ for(let z of [.23,1.15,3.63]){box(x,-.174,z,.325,.39,.147,walnut);box(x,-.176,z+.057,.334,.395,.028,bronze);pin(x,-.37,z)}
+ for(let s of [-1,1])beam([x,-.16,3.03],[x+.91*s,-.16,3.91],.117,oak,4)
+ }}
+for(let s of [-1,1]){
+ group=s==1?'North masonry':'South masonry';local(0,5*s,0,s==1?0:p,()=>wall(12))
+ group=s==1?'West masonry':'East masonry';local(-6*s,0,0,s*p/2,()=>wall(10))
+}
+function windowBay(){
+ hit(0,-.34,1.96,2.09,.61,3.91)
+ box(0,-.19,2.5,1.96,.24,2.33,walnut)
+ box(0,-.326,2.51,1.74,.06,2.12,'4674bbE')
+ for(let i=0;i<40;i++)star(R()*1.6-.8,-.37,2.21+R()*1.3,.009+R()*.035,'98eafeE')
+ if(origin[1]==1.25 && origin[0]<0)beam([.32,-.37,3.1],[.32,-.38,3.1],.233,'c3faffE',28)
+ for(let j=0;j<2;j++)for(let i=0;i<11;i++){
+ let x=-.74+i*.148,h=.35+R()*(j?.5:.98),y=-.389-j*.009
+ for(let k=0;k<3;k++){let z=1.47+k*h*.21,r=.14-k*.024;face([[x-r,y,z],[x+r,y,z],[x,y,z+.58*h]],j?'153460E':'22528cE',front)}}
+ for(let i=-6;i<=6;i++)for(let s of [-1,1]){
+ let a=i*.62,lo=Math.max(-.85,(-1.04-a)/1.5),hi=Math.min(.85,(1.04-a)/1.5)
+ if(hi>lo)beam([s*lo,-.415,2.51+a+lo*1.5],[s*hi,-.415,2.51+a+hi*1.5],.012,'233553M',5)}
+ for(let i of [-1,0,1])box(.865*i,-.444,2.51,.076,.089,2.19,walnut)
+ for(let z of [1.48,2.67,3.55])box(0,-.45,z,1.86,.09,.079,walnut)
+ box(0,-.39,1.408,2.12,.54,.119,oak)
+ for(let s of [-1,1]){
+ for(let i=0;i<5;i++){let x=s*(.748+.071*i)
+ lathe(x,-.525,1.54,[[0,.073],[.53,.048],[.59,.036],[1.7,.084],[2.09,.108]],i%2?jade:blue,9)
+ cyl(x,-.525,2.09,.052,.052,brass)}
+ plant(s*.64,-.51,1.47,.75)}
+ light(0,-.91,2.64,'6fcaff',1.64,4.8,false)
+}
+for(let y of [-3.75,-1.25,1.25,3.75]){group='Midnight panes '+y;local(-6,y,0,p/2,windowBay)}
+group='East window';local(6,1.25,0,-p/2,windowBay)
+group='Entry'
+local(0,-5,0,p,()=>{
+ box(0,-.286,1.46,2.5,.24,2.92,ebony)
+ for(let i=-4;i<=4;i++)box(i*.225,-.42,1.32,.219,.115,2.64,pick([oak,chest,timber]))
+ for(let s of [-1,1]){
+ box(s*1.11,-.457,1.41,.174,.2,2.82,oak)
+ for(let h of [.45,2.21]){box(s*.64,-.489,h,.79,.05,.118,iron);for(let i=0;i<4;i++)pin(s*(.33+.19*i),-.521,h)}
+ box(s*.171,-.51,1.27,.148,.08,.253,iron)
+ loop(s*.171,-.603,1.18,.089,.1,.021,brass)
+ beam([s*.171,-.54,1.28],[s*.171,-.61,1.28],.037,brass)}
+ box(0,-.49,2.77,2.54,.22,.2,timber)
+ hit(0,-.33,1.4,2.5,.48,2.8)
+})
+function banner(x){
+ let y=-.37
+ beam([x-.71,y,3.49],[x+.71,y,3.49],.037,brass)
+ for(let i=-6;i<6;i++){
+ let X=x+i*.088+.044,h=1.85-.061*A(i+.5),Y=y-.028*S(i*1.7)
+ box(X,Y,3.49-h/2,.09,.082,h,A(i+.5)>5?brass:red,.004);box(X,Y-.012,3.49-h,.09,.097,.052,brass)}
+ star(x,-.47,2.71,.52,brass);star(x,-.485,2.71,.27,milk)
+}
+group='Guild pennants'
+for(let x of [-4.5,-1.86,1.86,4.5])local(0,-5,0,p,()=>banner(x))
+local(6,0,0,-p/2,()=>{for(let x of [-3.75,1.25,3.75])banner(x)})
+function sconce(){
+ box(0,-.34,2.16,.2,.115,.48,walnut)
+ beam([0,-.4,2.26],[0,-.72,2.26],.039,bronze)
+ cyl(0,-.69,2.22,.185,.073,iron,8)
+ cyl(0,-.69,2.29,.131,.32,fire,8)
+ for(let i=0;i<8;i++)cyl(.139*C(p*i/4),-.69+.139*S(p*i/4),2.29,.014,.33,bronze,6)
+ cyl(0,-.69,2.61,.192,.147,bronze,8,.24)
+ light(0,-.87,2.41,'ffae53',1.65,3.68,false,.7,.065)}
+for(let x of [-3,3])local(x,-5,0,p,sconce)
+local(6,-2.5,0,-p/2,sconce)
+
+group='Stag hearth'
+local(-2.95,4.82,0,0,()=>{
+ hit(0,-.64,2,3.65,1.38,4);hit(0,-1.46,.22,3.48,.6,.44)
+ box(0,-.23,2.25,3.58,.62,4.46,ebony)
+ for(let i=0;i<6;i++){let w=3.55/(i%2?5:4);for(let j=0;j<(i%2?5:4);j++)box(-1.775+w*(j+.5),-.59,2.61+i*.343,w-.012,.8+R()*.064,.33,stone(),.03)}
+ box(0,-.57,1.24,2.75,.11,2.39,'24121dS')
+ for(let s of [-1,1]){
+ for(let i=0;i<5;i++)box(s*1.49,-.86,.23+i*.437,.65,.98,.425,stone(),.041)
+ for(let i=0;i<4;i++)box(s*1.16,-1.12,.455+i*.278,.37,.65,.27,'af9077S',.033)
+ }
+ for(let i=0;i<13;i++){
+ let a=i*p/13+.005,b=(i+1)*p/13-.005,w=i==6?1.49:1.38
+ let P=(a,k,y)=>[(k?w:.986)*C(a),y,1.37+(k?1:.61)*S(a)]
+ let y=i==6?-1.52:-1.45,c=i==6?'d39b63S':pick(['ad8065S','896557S','b99376S'])
+ face([P(a,0,y),P(b,0,y),P(b,1,y),P(a,1,y)],c,front)
+ for(let t of [a,b])face([P(t,0,y),P(t,1,y),P(t,1,-.59),P(t,0,-.59)],c,mul([S(t),0,-C(t)],t==a?1:-1))
+ face([P(a,0,y),P(b,0,y),P(b,0,-.59),P(a,0,-.59)],c,[-C(a),0,-S(a)])
+ }
+ for(let i=-2;i<=2;i++)box(.694*i,-1.04,.164,.689,1.45,.32,stone(),.025)
+ box(0,-1.1,2.41,3.99,1.02,.193,timber,.034);box(0,-1.12,2.32,3.85,.99,.044,brass)
+ for(let x of [-1.63,-1.33,1.33,1.63])candle(x,-1.37,2.51,R()*.22+.11,A(x)>1.5)
+ // Carved shield and antlers
+ for(let [y,r,c] of [[-1.04,.786,walnut],[-1.135,.708,brass],[-1.19,.662,red]])beam([0,y,3.33],[0,y-.086,3.33],r,c,8)
+ for(let s of [-1,1]){
+ let last=[s*.105,-1.38,3.42]
+ for(let i=1;i<=4;i++){let next=[s*(.18+i*.149),-1.37,3.4+.031*i*i];beam(last,next,.048,milk,7,.8);if(i<4)beam(next,add(next,[-s*.085,-.012,.13+i*.038]),.035,milk,7,.14);last=next}
+ beam([s*.08,-1.41,3.32],[s*.39,-1.42,3.46],.09,brass,5,.08)}
+ orb(0,-1.4,3.25,.18,.16,.26,honey)
+ beam([0,-1.43,3.25],[0,-1.58,3.015],.148,honey,7,.51)
+ orb(0,-1.59,3.02,.077,.07,.044,black)
+ for(let s of [-1,1])orb(s*.098,-1.539,3.31,.023,.014,.019,black)
+ for(let i=0;i<10;i++){let y=-1.36+R()*.54,z=.39+i*.023
+ beam([-.76,y,z],[.76,y+R()*.22,z+R()*.12],.107,pick([ebony,walnut,'682519S']),9)}
+ for(let i=-4;i<=4;i++){cyl(i*.203,-1.58,.32,.024,.41,iron,8);orb(i*.203,-1.58,.744,.034,.034,.048,bronze,7)}
+ for(let h of [.399,.641])beam([-.88,-1.58,h],[.88,-1.58,h],.032,iron)
+ for(let j=0;j<3;j++)for(let i=-5;i<=5;i++){
+ let x=i*.145+R()*.056,h=(1.18-j*.24-A(x)*.76)*(.6+R()*.6),y=-.97-j*.178
+ lathe(x,y,.504,[[0,.055],[h*.22,.149],[h*.55,.11],[h*.83,.053],[h,.002]],['ff5b13L','ffa119L','ffe162L'][j],8)}
+ for(let i=0;i<51;i++)orb((R()-.5)*1.62,-1.21-R()*.34,.65+Math.floor(R()*12)*.1,.007,.007,.015,'ffad3aG',5)
+ light(0,-1.78,1.11,'ff8d32',3.26,5.52,true,2.28,.18)
+})
+function arch(w,y,z,r,c){
+ for(let i=0;i<12;i++)beam([w*C(i*p/12),y,z+r*S(i*p/12)],[w*C((i+1)*p/12),y,z+r*S((i+1)*p/12)],.062,c,6)}
+group='Cellar shelves'
+local(2.53,4.55,0,0,()=>{
+ hit(0,-.09,1.95,5.14,.71,3.9)
+ box(0,.09,1.97,5.02,.22,3.81,ebony)
+ for(let i=-1;i<=1;i++){
+ let x=i*1.6
+ box(x,-.139,.504,1.58,.52,.99,timber)
+ for(let j of [-1,1]){box(x+j*.394,-.417,.53,.743,.082,.795,oak);box(x+j*.394,-.466,.53,.63,.043,.688,chest);pin(x+j*.128,-.511,.55,.044)}
+ local(x,0,0,0,()=>arch(.78,-.444,3,.58,oak))
+ for(let h of [1.032,1.67,2.31,2.95]){
+ box(x,-.19,h,1.6,.64,.091,oak);box(x,-.512,h-.02,1.58,.018,.022,brass,.002)
+ for(let j=-3;j<=3;j++){if(R()<.17)continue
+ let xx=x+j*.2
+ if(h>2.9&&A(j)>2)continue
+ if(h<1.5&&i==0){if(j%2==0)plates(xx,-.269,h+.046,4)}else bottle(xx,-.26,h+.046,.83+R()*.44)}
+ }
+ }
+ for(let i=-3;i<=3;i+=2){box(i*.8,-.205,1.95,.133,.713,3.83,walnut)
+ for(let h of [1.01,2.96,3.54]){box(i*.8,-.21,h,.184,.74,.14,chest);pin(i*.8,-.59,h)}}
+ box(0,-.22,3.7,5.21,.81,.179,oak)
+ box(0,-.24,3.61,5.13,.805,.041,brass)
+})
+group='Copper bar'
+local(2.51,2.11,0,0,()=>{
+ hit(0,0,.597,5.41,1.21,1.194)
+ box(0,0,.55,5.18,.967,1.1,walnut)
+ for(let i=-10;i<=10;i++)box(i*.237,-.489,.55,.232,.1,1,wood())
+ for(let i=-2;i<=2;i++){
+ box(i,-.561,.578,.822,.085,.738,timber);box(i,-.61,.578,.731,.045,.635,chest)
+ star(i,-.637,.578,.216,brass);pin(i,-.651,.578,.034,gem)}
+ for(let i=-5;i<=5;i+=2){
+ box(.5*i,-.548,.55,.141,.201,1.06,oak)
+ for(let h of [.27,.884]){box(.5*i,-.55,h,.185,.216,.068,bronze);pin(.5*i,-.662,h)}
+ beam([.5*i,-.603,.21],[.5*i,-.797,.21],.026,bronze)}
+ beam([-2.54,-.797,.21],[2.54,-.797,.21],.038,brass,14)
+ for(let z of [.094,1.028])box(0,0,z,5.34,1.336,.128,timber)
+ for(let i=-1;i<=1;i++)box(0,i*.444,1.145,5.48,.441,.12,honey,.017)
+ box(0,-.672,1.146,5.37,.013,.025,brass,.003)
+ for(let i of [-2.35,2.29]){candle(i,-.29,1.207,.268,true);bottle(i+.12,.123,1.207);bottle(i-.1,.24,1.207)}
+ for(let x of [-1.57,-.35,.86,1.52])mug(x,-.38,1.207,R()*2)
+ plates(-.92,-.22,1.207);bread(-.92,-.22,1.251);plates(1.82,.22,1.207,5)
+ for(let i=-1;i<=1;i++){let x=i*.21;beam([x,.49,1.21],[x,.49,1.59],.047,brass);beam([x,.49,1.55],[x,.307,1.55],.039,bronze);cyl(x,.312,1.48,.029,.19,brass);orb(x,.312,1.681,.04,.04,.068,ebony)}
+ light(0,1.18,2.53,'ffb975',1.62,4.35)
+})
+
+function stool(x,y,h){
+ local(x,y,0,0,()=>{
+ hit(0,0,h/2,.619,.619,h,true)
+ for(let i=0;i<4;i++){let a=i*p/2+.78
+ beam([.276*C(a),.276*S(a),0],[.195*C(a),.195*S(a),h-.085],.052,timber,8,1.24)
+ cyl(.272*C(a),.272*S(a),.01,.055,.052,bronze,8)}
+ loop(0,0,h*.36,.251,.251,.023,bronze,14,true)
+ lathe(0,0,h-.156,[[0,.244],[.024,.301],[.076,.301],[.091,.288]],oak,20)
+ lathe(0,0,h-.073,[[0,.294],[.048,.296],[.075,.265],[.081,.221]],red,20)
+ for(let i=0;i<14;i++)orb(.301*C(i*tau/14),.301*S(i*tau/14),h-.1,.014,.014,.014,brass,6)
+ })}
+group='Tall stools'
+for(let x of [.295,1.64,3.01,4.28])stool(x,.883,.805)
+function rug(x,y,w,d){
+ group='Embroidered carpet '+x
+ for(let [i,c] of [wine,brass,red,blue,brass,red,wine].entries())box(x,y,.006+i*.0024,w-i*.116,d-i*.116,.007,c,.001)
+ for(let s of [-1,1]){
+ for(let i=-8;i<=8;i++)box(x+i*(w-.77)/16,y+s*(d/2-.245),.024,.098,.098,.004,'efb953F',0,p/4)
+ for(let i=-7;i<=7;i++)box(x+s*(w/2-.245),y+i*(d-.76)/14,.024,.088,.088,.004,'efb953F',0,p/4)
+ for(let i=-27;i<=27;i++)box(x+s*(w/2+.062),y+i*d/56,.009,.14,.03,.01,'d69562F',0)
+ }
+ for(let i=0;i<12;i++){let a=i*tau/12;box(x+1.095*C(a),y+1.095*S(a),.026,.18,.18,.005,'b75536F',0,a+.785)}
+}
+function table(x,y,r){
+ group='Oak dining table '+x
+ local(x,y,.024,0,()=>{
+ hit(0,0,.415,2*r,2*r,.85,true)
+ lathe(0,0,0,[[0,.433],[.052,.433],[.114,.3],[.185,.175],[.36,.114],[.44,.183],[.554,.123],[.693,.25],[.727,.38]],timber)
+ for(let h of [.184,.422])cyl(0,0,h,.183,.035,brass)
+ for(let i=0;i<4;i++)local(0,0,0,i*p/2,()=>{beam([0,0,.363],[.54,0,.065],.096,oak,4);box(.512,0,.066,.212,.162,.121,timber)})
+ cyl(0,0,.7,r*.936,.082,walnut,32);cyl(0,0,.765,r,.071,oak,32);cyl(0,0,.788,r+.002,.016,brass,32)
+ for(let i=-4;i<=4;i++){
+ let t=r/4.5,xx=t*i,c=wood()
+ let q=(x,s)=>[x,s*Math.sqrt(Math.max(0,r*r-x*x)),.842]
+ let a=xx-t*.494,b=xx+t*.494
+ let v=[q(a,-1),q(xx,-1),q(b,-1),q(b,1),q(xx,1),q(a,1)]
+ face(v,c,up,[0,1,0])
+ for(let j=0;j<6;j++){let u=v[j],w=v[(j+1)%6];face([w,u,sub(u,[0,0,.019]),sub(w,[0,0,.019])],c)}
+ }
+ candle(0,0,.844,.279,true);bottle(-.216,.095,.844,1.19);bottle(-.151,.264,.844,.86)
+ for(let a of [.45,2.61,4.44]){
+ let u=C(a),v=S(a)
+ stool((r+.379)*u,(r+.379)*v,.485)
+ mug((r-.16)*u-.174*v,(r-.16)*v+.174*u,.844,a)
+ let X=(r-.29)*u+.143*v,Y=(r-.29)*v-.143*u
+ plates(X,Y,.844);if(a<2)bread(X,Y,.888);else for(let j=0;j<3;j++)orb(X+.067*C(j*2),Y+.065*S(j*2),.937,.056,.055,.059,j==1?'8fa635':'be3825')
+ }
+ })
+}
+rug(-3.03,-1.52,4.29,4.16);table(-3.03,-1.52,1.004)
+rug(2.62,-1.907,3.99,3.75);table(2.62,-1.907,.896)
+function keg(x,y){
+ group='Cooperage '+x+' '+y;local(x,y,0,0,()=>{
+ hit(0,0,.562,1.02,1.02,1.124,true)
+ for(let i=0;i<18;i++){
+ let a=i*tau/18+.006,b=(i+1)*tau/18-.006,c=wood(),P=(a,j)=>[(.407+.075*S(j*p/6))*C(a),(.407+.075*S(j*p/6))*S(a),1.12*j/6]
+ for(let j=0;j<6;j++)face([P(a,j),P(b,j),P(b,j+1),P(a,j+1)],c,[C(a),S(a),0],up)}
+ cyl(0,0,.012,.4,1.091,timber,18)
+ for(let h of [.062,.27,.8,1.023]){let r=.425+.075*S(h*p/1.12)
+ cyl(0,0,h-.026,r,.073,iron,18)
+ for(let j=0;j<9;j++)orb(r*C(j*tau/9),r*S(j*tau/9),h+.008,.021,.021,.021,bronze,6)}
+ pin(0,-.481,.55,.071,oak)
+ })}
+keg(5.08,-3.81);keg(5.084,-2.66);keg(-4.91,1.41);keg(5.197,3.94)
+plant(5.08,-3.81,1.106,1.38);plant(-4.91,1.41,1.106,1.12)
+for(let x of [-4.72,4.48]){group='Entry planters';plant(x,-4.034,0,1.94);hit(x,-4.034,.53,.79,.79,1.06,true)}
+function lamp(x,y,z,r,n){
+ group='Chandelier '+x
+ local(x,y,z,0,()=>{
+ cyl(0,0,.68,.023,4.28-z-.66,iron)
+ for(let j=0;j<3;j++)beam([0,0,.79],[r*C(tau*j/3),r*S(tau*j/3),0],.017,bronze,7)
+ loop(0,0,0,r,r,.072,timber,24,true)
+ for(let h of [-.049,.049])loop(0,0,h,r+.054,r+.054,.015,brass,24,true)
+ for(let j=0;j<n;j++){let a=tau*j/n;candle(r*C(a),r*S(a),.048,.158);orb((r+.076)*C(a),(r+.076)*S(a),0,.026,.026,.026,brass,8)}
+ light(0,0,-.16,'ffbf79',2.19,5.52,true,.421,.048)
+ })}
+lamp(-2.95,-1.49,2.934,.79,10);lamp(2.58,-1.921,2.973,.674,8)
+for(let x of [.42,4.16]){
+ group='Bar light '+x
+ local(x,2.087,2.526,0,()=>{
+ cyl(0,0,.61,.021,1.057,bronze)
+ lathe(0,0,-.112,[[0,.056],[.112,.231],[.145,.238]],bronze,8)
+ cyl(0,0,.032,.194,.373,fire,8,.892)
+ for(let i=0;i<8;i++)beam([.199*C(i*p/4),.199*S(i*p/4),0],[.179*C(i*p/4),.179*S(i*p/4),.45],.017,iron,6)
+ lathe(0,0,.406,[[0,.243],[.043,.241],[.208,.064],[.259,.054]],bronze,8)
+ light(0,-.18,-.155,'ffb257',1.69,3.89,false,.75,.07)
+ })}
+
+// Local animated body parts
+group='@Hood'
+orb(0,-.075,1.633,.148,.163,.19,blue,14)
+orb(0,.04,1.632,.113,.099,.139,timber,12)
+orb(0,.048,1.625,.092,.103,.111,'c58858',12)
+for(let s of [-1,1])orb(.041*s,.139,1.655,.011,.009,.013,black)
+orb(0,.147,1.626,.016,.025,.022,'ba7141',8)
+orb(0,.137,1.587,.028,.014,.006,walnut)
+cyl(0,-.081,1.422,.174,.091,red)
+group='@Coat'
+for(let s of [-1,1]){
+ beam([s*.088,.07,1.4],[s*.059,.072,1.24],.009,brass,6)
+ beam([s*.059,.072,1.24],[0,.093,1.164],.009,brass,6)
+}
+orb(0,.103,1.149,.034,.013,.044,brass)
+orb(0,.116,1.149,.02,.012,.028,gem)
+box(.142,.067,.924,.099,.064,.127,chest)
+box(.142,.102,.95,.101,.018,.066,oak)
+orb(.142,.116,.933,.012,.009,.012,brass)
+
+lathe(0,-.103,.68,[[0,.239],[.19,.204],[.28,.179],[.545,.214],[.7,.229],[.777,.156]],jade,14)
+cyl(0,-.103,.87,.216,.1,walnut);box(0,.113,.927,.108,.028,.076,brass)
+for(let s of [-1,1]){
+ group=s<0?'@Left boot':'@Right boot'
+ beam([0,0,.012],[0,.017,-.39],.109,blue,9,.81)
+ lathe(0,.006,-.801,[[0,.088],[.096,.079],[.304,.096],[.346,.105],[.378,.106]],timber,10)
+ for(let z of [-.51,-.72])cyl(0,.009,z,.104,.032,bronze,10)
+ orb(0,.073,-.791,.112,.184,.09,walnut)
+ box(0,.076,-.844,.207,.306,.04,ebony,.018)
+ group=s<0?'@Left glove':'@Right glove'
+ beam([0,0,0],[s*.041,.054,-.33],.114,jade,10,.8)
+ beam([s*.041,.054,-.33],[-s*.009,.278,-.49],.09,walnut,10,.77)
+ for(let a of [.14,.74,.95])beam([s*(.041-.05*a),.054+.224*a,-.33-.16*a],[s*(.035-.05*a),.08+.224*a,-.35-.16*a],.094-a*.018,brass,12)
+ orb(-s*.018,.318,-.523,.056,.093,.072,timber)
+ for(let j=0;j<4;j++)orb(-s*.024,.37+j*.006,-.485-.029*j,.055,.066,.021,chest,8)
+ orb(-s*.065,.334,-.508,.026,.055,.033,oak)
+}
+let parts=[],buffers=[]
+for(let [name,arr] of Object.entries(store)){
+ let data=new Float32Array(arr)
+ parts.push({name,count:arr.length/10});buffers.push(Buffer.from(data.buffer))
+}
+let folder='Assets/Walk/Editor/'
+fs.writeFileSync(folder+'InnMesh.bytes',Buffer.concat(buffers))
+fs.writeFileSync(folder+'InnLayout.json',JSON.stringify({parts,bounds,lights}))
+console.log(parts.length,parts.reduce((a,b)=>a+b.count/3,0),bounds.length,lights.length)

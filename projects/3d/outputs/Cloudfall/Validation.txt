@@ -1,0 +1,102 @@
+[e8d]
+Exported 235 objects, 2246636 triangles
+
+[u8d]
+STATION: 235 mesh groups, 2246636 triangles
+STATION: portraits 8
+STATION: scenery 8
+STATION: overlook (9.920, -0.923, -4.890)
+STATION: returning (-2.754, 0.021, -4.890)
+STATION: ascent, descent and edge pass
+Exiting batchmode successfully now!
+
+[build8d]
+STATION: packaged 248929115
+Exiting batchmode successfully now!
+
+[p8d]
+CLOUDFALL PORTRAIT autoArc=True
+CLOUDFALL PORTRAIT count=8 orbitZoomAndReturn=True
+CLOUDFALL FIELD views=8 deskZoomDriftAndReturn=True
+CLOUDFALL INTERACTION viewer=True exit=True radio=True
+CLOUDFALL MIX samples=294912 channelPeak=0.41977 rms=0.065813
+PASS WALK CHECK result=True balcony=(9.920, -0.923, -4.900) home=(-2.683, 0.021, -4.900) woodSteps=14 metalSteps=19 waterPlaying=True
+CLOUDFALL GPU 1600x900 32 frames mirror=False renderAndSyncMs=9.93
+CLOUDFALL GPU 1600x900 32 frames mirror=True renderAndSyncMs=16.63
+CLOUDFALL EDGE 1 (1.180, 0.021, -2.661) pass=True
+CLOUDFALL EDGE 2 (1.100, 0.021, -5.544) pass=True
+CLOUDFALL EDGE 3 (-2.210, 0.021, -2.038) pass=True
+CLOUDFALL EDGE 4 (-6.322, 0.022, -2.650) pass=True
+CLOUDFALL EDGE 5 (-4.190, 0.021, -5.929) pass=True
+CLOUDFALL EDGE 6 (8.999, -0.923, -3.261) pass=True
+CLOUDFALL EDGE 7 (8.999, -0.923, -6.280) pass=True
+CLOUDFALL EDGE 8 (7.697, -0.923, -3.967) pass=True
+CLOUDFALL EDGE 9 (9.920, -0.923, -4.910) pass=True
+CLOUDFALL ROUTE nine=True total=True
+
+[reload8]
+RECOVERED objects 235 cameras 22 lights 8 external []
+TRIANGLES 2246636
+RECOVERY PASS
+
+[clean8]
+STATION: portraits 8
+STATION: scenery 8
+STATION: overlook (9.920, -0.923, -4.890)
+STATION: returning (-2.754, 0.021, -4.890)
+STATION: ascent, descent and edge pass
+Exiting batchmode successfully now!
+
+[archive8]
+PLAYER ARCHIVE MATCH 168
+
+[zipTest8]
+CLOUDFALL PORTRAIT autoArc=True
+CLOUDFALL PORTRAIT count=8 orbitZoomAndReturn=True
+CLOUDFALL FIELD views=8 deskZoomDriftAndReturn=True
+CLOUDFALL INTERACTION viewer=True exit=True radio=True
+CLOUDFALL MIX samples=294912 channelPeak=0.36141 rms=0.066271
+PASS WALK CHECK result=True balcony=(9.920, -0.923, -4.900) home=(-2.683, 0.021, -4.900) woodSteps=14 metalSteps=19 waterPlaying=True
+CLOUDFALL EDGE 1 (1.180, 0.021, -2.661) pass=True
+CLOUDFALL EDGE 2 (1.100, 0.021, -5.544) pass=True
+CLOUDFALL EDGE 3 (-2.210, 0.021, -2.038) pass=True
+CLOUDFALL EDGE 4 (-6.322, 0.022, -2.650) pass=True
+CLOUDFALL EDGE 5 (-4.190, 0.021, -5.929) pass=True
+CLOUDFALL EDGE 6 (8.999, -0.923, -3.261) pass=True
+CLOUDFALL EDGE 7 (8.999, -0.923, -6.280) pass=True
+CLOUDFALL EDGE 8 (7.697, -0.923, -3.967) pass=True
+CLOUDFALL EDGE 9 (9.920, -0.923, -4.910) pass=True
+CLOUDFALL ROUTE nine=True total=True
+
+[probe8]
+PROBE 480 481 30.0 1920 1080 Scenery
+AUDIO STEREO 48000
+PROBE 480 481 30.0 1920 1080 Portrait
+AUDIO STEREO 48000
+PROBE 780 780 30.0 1536 864 Cloudfall
+AUDIO STEREO 48000
+VIDEO VALIDATION PASS
+
+[match8]
+PARITY PASS 25 groups 410864 triangles 5.960464477539063e-08 metres max difference
+
+[peak8]
+RENDER PASS Cover 3600 1200
+RENDER PASS Passage 2304 1296
+RENDER PASS Drafting Table 2304 1296
+RENDER PASS First Light 2304 1296
+RENDER PASS Upper Terrace 2304 1296
+RENDER PASS Observatory 2304 1296
+RENDER PASS Shortwave 2304 1296
+RENDER PASS Shelter 2304 1296
+RENDER PASS The Gate 2304 1296
+RENDER PASS Glade 2304 1296
+RENDER PASS Pose 2304 1296
+RENDER PASS Study 2304 1296
+RENDER PASS Portrait 2304 1296
+RENDER PASS Oblique 2304 1296
+RENDER PASS Silhouette 2048 1152
+RENDER PASS Straight 2048 1152
+RENDER PASS Daydream 2304 1296
+RENDER PASS Side 2304 1296
+

@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏自主开发"
+  short_description: "自主规划游戏开发任务，按时间预算研究、验证、迭代并保留最佳版本"
+  default_prompt: "使用 $game-dev-loop 完成当前游戏开发目标，按已给的预算验证成果并保留可恢复的最佳版本。"

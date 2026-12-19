@@ -1,0 +1,14 @@
+* -text
+*.md text eol=lf
+*.html text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+projects/3d/** -text -diff
+projects/early/** -text -diff
+skills/game-dev-loop/** -text
+projects/SHA256SUMS text eol=lf
+**/Cloudfall-Source.zip filter=lfs diff=lfs merge=lfs -text
+**/Cloud.meshdata filter=lfs diff=lfs merge=lfs -text
+**/Cloudfall_Data/sharedassets0.assets filter=lfs diff=lfs merge=lfs -text
