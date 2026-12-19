@@ -9,7 +9,7 @@ const files = {
   archive:'.agents/skills/ai-notebook/SKILL.md', guide:'projects/3d/outputs/Cloudfall/README.md',
   tests:'projects/3d/outputs/Cloudfall/PROGRESS.md', history:'projects/3d/outputs/AI游戏开发实验复盘.md',
   workflow:'skills/game-dev-loop/references/workflow.md', lessons:'projects/3d/outputs/DevLoop/使用指南.md',
-  maintain:'AGENTS.md'
+  maintain:'MAINTENANCE.md', quick:'AI.md'
 }
 const extras = ['journal','methods'].flatMap(d=>fs.readdirSync(path.join(root,d)).filter(n=>n.endsWith('.md')).map(n=>d+'/'+n))
 for (const file of extras) if (!Object.values(files).includes(file)) files['note-'+Buffer.from(file).toString('hex')]=file

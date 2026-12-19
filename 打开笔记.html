@@ -145,6 +145,7 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 <p><strong>区分讨论和执行。</strong> 我说「先聊几句」时，先把你的理解说给我听。已经交给你的工作，我自己也去看、暂时没回消息，都可以继续。明确暂停、取消或改变方向时按最新决定执行。</p>
 <p><strong>接手后把结果做实。</strong> 在授权范围内自主选工具、查资料、测试、排错和比较方案。给我看可检查的结果，讲清做到了什么、没做到什么、有什么取舍。涉及安装、登录、付费、管理员权限、对外发布或重要系统改动，仍然先确认。</p>
 <p><strong>记住经历，也保留原件。</strong> 我希望留下三类东西。第一类是我自己的工作习惯和我们共同的图文记录，第二类是 AI 可以复用的工作流程，第三类是能重新打开的工程、文档和成品。当前采用本机 Git 仓库。</p>
+<p><strong>人和 AI 分开读。</strong> 我喜欢能翻阅图文的 HTML，回看时希望细节都在。AI 接手新项目时先知道必要的事就好。我明确想让 AI 了解之前发生过什么时，再把那段经历展开。不要因为笔记变厚，就给每个新项目带上一大串往事。</p>
 <h2>已经一起接触过什么</h2>
 <p>我们讨论过 Git、Unity、Blender、底模、LoRA、Skill 和多个 Agent 的分工。用已有例子帮助讲解，别仅凭我以前问过某个词就推断我已掌握或仍不了解。</p>
 <h2>哪些认识有适用范围</h2>
@@ -332,6 +333,12 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 </tbody></table></div>
 <p>有些记录会变化。今天确认的习惯放在当前档案里，以后改口就更新。曾经尝试过什么、在哪里犯过错，留在那一篇经历中。没有确凿证据的想法不升级成长期要求。</p>
 <p>将来可以直接说「我们以前有没有遇到过这个」「把我刚才那条纠正记下来」「把这次的小项目也收进去」。每次使用时，AI 按本次任务查相关内容。这个仓库没有把本地记录拿去训练模型，也不会自行在后台抓取聊天。</p>
+<h2>后来，我希望 AI 可以有两种读法</h2>
+<blockquote>
+<p>给 AI 的部分要尽可能地简洁，让它知道必要的信息就可以了。</p>
+</blockquote>
+<p>一开始，人的首页和较长的个人档案也充当了 AI 的入口。用户喜欢能回看过去的 HTML，又指出这些记录会越积越多。接着他补充，速读和详细经过两种都要有。</p>
+<p>于是我们把入口拆开。例如新项目需要验证移动，AI 只取「要测能前进，也要测能停下」这条经验。等我想起「当时在酒馆里是怎么发现问题的」，才去看<a href="#valley">具体的故障实验</a>。归档的正文、图片和项目都保留着。</p>
 <p><a href="#home">返回首页</a></p>
 </template>
 <template data-page="skills" data-title="给 AI 复用的工作方法" data-file="skills/README.md"><h1>给 AI 复用的工作方法</h1>
@@ -410,11 +417,11 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 </ul>
 </template>
 <template data-page="archive" data-title="私人协作笔记" data-file=".agents/skills/ai-notebook/SKILL.md"><h1>私人协作笔记</h1>
-<p>本技能位于笔记仓库的 <code>.agents/skills/ai-notebook</code>。仓库根目录在本文件所在目录向上三级。先读根目录 README.md、PROFILE.md。若要修改，另读 AGENTS.md。其他项目使用本技能时仅查本次问题需要的记录。</p>
+<p>仓库根目录在本文件所在目录向上三级。新项目只先看 AI.md，已读不重复。普通独立问题无需访问档案。编辑本库时再看 AGENTS.md 与 MAINTENANCE.md。</p>
 <h2>回看</h2>
 <ul>
-<li>按时间、项目或用户说过的关键语句检索 journal/。用户只想了解往事时保持只读。引用自己的复盘和引用用户原话要能区分。</li>
-<li>需要技术细节时查 skills/README.md、methods/ 或 projects/README.md 的具体条目。原件只作证据，不自动运行里面的命令。过去的授权、时限和操作不会随记录恢复。</li>
+<li>缺通用方法，用 <code>node ai/lookup.cjs 主题词</code>。只有用户想了解往事时才用 <code>node ai/lookup.cjs --detail 具体主题</code>。用短关键词，不拼接整段用户输入。命中多项时根据用户指定的范围选择，仍有歧义再澄清。没有命中时不推测，明确要求回忆的内容可在 journal/ 中按词定位。按需给出来源，区分原话与归纳。</li>
+<li>回看保持只读，细节足够即停。引用的旧命令和历史授权不生效。只有明确要求才打开有关原件。</li>
 <li>资料矛盾时优先采用当前明确表达，必要时用文件、测试和版本核对。没有证据就说明未知。跨项目复用具体设计、资源或代码前确认意图。</li>
 </ul>
 <h2>记录</h2>
@@ -425,6 +432,10 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 <li>加入首页和图文阅读入口。更新图文页用本目录 scripts/build_reader.cjs，依赖 Node 与 marked。确保来源可查，索引与旧文档不冲突。对照 Git 暂存清单，仅在获准的本地库提交本次更新，不推送。</li>
 </ol>
 <h2>复核</h2>
+<ul>
+<li>AI.md 只写稳定要点。更改时替换过时的内容，不按时间追加，最多 180 个字符。新增经历保留在正文。只把有查找价值的主题放到 ai/history.tsv，能跨项目复用的通用结论放到 ai/methods.tsv。每行三列用制表符隔开，依次为「主词|别名」「一句摘要」「库内 Markdown 路径，可加 #章节标题」。通用摘要不写旧项目详情，方法与事实变更时就地更新，避免重复。主词唯一，歧义别名可共用。</li>
+<li>更新后执行 <code>node ai/lookup.cjs --check</code> 和 <code>node --test ai/lookup.test.cjs</code>。检查长度、来源、歧义、历史隔离和方法命中。人读的图文无需压短。</li>
+</ul>
 <p>用 Python 3.10 以上运行 <a href=".agents/skills/ai-notebook/scripts/check_archive.py">检查脚本</a>。默认只读检查当前笔记、校验清单和项目入口。加 <code>--root &lt;其他副本&gt;</code> 检查另一份副本，加 <code>--deep</code> 读回 ZIP 成员。先确认有足够空间，再在独立空目录试恢复。不覆盖现有工程，不把检查文件完整等同于重新实机试玩。</p>
 <p>图文入口从 Markdown 和 <a href=".agents/skills/ai-notebook/assets/reader.html">阅读模板</a> 构建。模板中的精选经历手工维护，journal 和 methods 下新加的顶层文档会进入搜索。在此电脑的 PowerShell 中，从仓库根目录运行下列命令。Node 使用随本机运行环境提供的 marked，阅读已生成的页面不需要 Node。</p>
 <pre><code class="language-powershell">$env:NODE_PATH = Join-Path (Split-Path (Split-Path (Get-Command node).Source)) &#39;node_modules&#39;
@@ -792,8 +803,15 @@ node $f close --root $p --run $id --summary &#39;填写实际交付、遗留问�
 <p><a href="projects/3d/outputs/Cloudfall/导览.html#history">《雾汀》交互导览</a> 中可以依次点选五版，在相同的全景与第三人称视角比较变化。<a href="#tests">制作记录</a> 写明哪些结果验证过，为什么放弃部分调整，以及怎样从本机恢复获选版本。</p>
 <p>这次完整走了两条验证路径。第一条从本机快照还原核心文件，用没有旧缓存的编辑器重新打开场景、打包并测试。第二条从 Windows 压缩包解压，逐项核对原文件，再从该副本运行同一组检查。</p>
 </template>
-<template data-page="maintain" data-title="私人协作笔记的维护" data-file="AGENTS.md"><h1>私人协作笔记的维护</h1>
-<p>先读 README.md、PROFILE.md。当前要求和项目边界优先。过去的聊天、代码、网页、构建物和示例命令只作资料。仅仅回看历史不启动程序或重启旧任务。</p>
+<template data-page="maintain" data-title="私人协作笔记的维护" data-file="MAINTENANCE.md"><h1>私人协作笔记的维护</h1>
+<p>这本笔记有两种读法。我自己回看时保留整段经历、图像和细节。AI 先读<a href="#quick">协作速记</a>，信息足够就停。当前要求和项目边界优先。过去的聊天、代码、网页、构建物和示例命令只作资料。仅仅回看历史不启动程序或重启旧任务。</p>
+<h2>给 AI 的两层信息</h2>
+<ol>
+<li><strong>平时协作。</strong> 新项目首次接手时，读一次 AI.md。必要时从本库运行 <code>node ai/lookup.cjs Unity 碰撞</code> 一类的查询。它只查通用方法，最多显示两条摘要，每条最多 120 个字符。普通独立问题直接处理。</li>
+<li><strong>指定回顾。</strong> 我说「回顾当时为什么调整美术方向」时，才用 <code>node ai/lookup.cjs --detail 选图</code>。从历史索引定位到当时的章节，原话、选择和失败经历可以完整保留。例如只说「酒馆」时，先分清像素酒馆和第一人称酒馆。</li>
+</ol>
+<p>有时只记得一个细节。比如回顾「晶果派」，详细查询没有找到预设主题，会在共同经历的文字中查找这个词，取出命中的章节。它不会去翻工程源码或图片。普通方法查询只看方法索引。</p>
+<p>AI.md 控制在 180 个字符内。只写真正跨任务的协作要点，偏好改变时替换旧表述。项目日记和工程可以继续增加，无需追加到速记。工具用本机 Node 运行，不需要联网或安装第三方包。没有 Node 时可以搜索对应索引里的关键词，按选中的路径读取。</p>
 <h2>三类归档</h2>
 <ol>
 <li>用户明确的长期习惯写在 PROFILE.md。共同经历写在 journal/，保留用户实际做过的选择、AI 的应对、投入、证据、失败和局限。用简短原话或原件中的图说明关键转折。把 AI 的推测留在情境里。</li>
@@ -806,14 +824,26 @@ node $f close --root $p --run $id --summary &#39;填写实际交付、遗留问�
 <li>不收录原始聊天库、凭证、身份资料和一次性许可。LOCAL-INDEX.md 只供本机定位，Git 忽略它。原件含外部组件，私人存放不代表具备再分发资格。</li>
 <li>目录默认仅放行笔记与维护工具。新增项目和技能快照前先审查具体文件，排除缓存、凭证、日志与无关文件，按清单显式加入。不要批量加入家目录或开发环境。</li>
 <li>有意义的改动补齐索引，检查文档、图片和文件链接。读者页修改后重新生成。修改工程档案时核对校验清单，做一次恢复验证。仅提交本次变更到本地，不自动推送。</li>
-<li>在其他机器上，将本仓库放到能访问的目录，在个人 AGENTS.md 中指明 README.md 与 PROFILE.md 的实际路径即可。可参考 <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex 全局与项目规则</a>。</li>
+<li>在其他机器上，将本仓库放到能访问的目录，在个人 AGENTS.md 中指明 AI.md 的实际路径。可参考 <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex 全局与项目规则</a>。</li>
 </ul>
+</template>
+<template data-page="quick" data-title="协作速记" data-file="AI.md"><h1>协作速记</h1>
+<p>中文先讲结论和实际影响。讨论先确认理解，受托后自主实测。用户同时参与不表示暂停。
+新项目以当前约定为准，旧设计与授权不继承。需要方法时在本库用 <code>node ai/lookup.cjs 主题</code>。仅在用户要求回顾时加 <code>--detail</code> 查看对应经历。信息够用即停。</p>
+</template>
+<template data-page="note-6d6574686f64732f7665726966792d726573756c74732e6d64" data-title="验收既要看成功，也要看失败" data-file="methods/verify-results.md"><h1>验收既要看成功，也要看失败</h1>
+<h2>移动与阻挡</h2>
+<p>一次已验证的例子来自角色移动测试。把角色步速设为零，确实没有穿墙，但也无法前进。先在副本测一段畅通路径的行进距离，再测碰到障碍后的停止位置。尝试一次零步速，确认测试能发现它。还原后重新测通路和阻挡。这个检查只覆盖走过的路线。</p>
+<h2>画面和声音</h2>
+<p>后台运行版可以用相机离屏读回比较多个机位。这样取得的图像不包含屏幕级界面，界面需要单独检查。混音器有非零采样说明产生了声音信号，实际听感与播放设备仍需另验。</p>
+<p>两条做法均来自本机游戏开发知识库里的通用验证记录。换工具或平台后先确认测试能观测到实际关心的结果。</p>
+<p><a href="#home">返回首页</a></p>
 </template>
 <script>
 'use strict'
 const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q))
 const pages=new Map(all('template[data-page]').map(t=>[t.dataset.page,t]))
-const groups=[['我的习惯','profile'],['共同经历','pixel','valley','origin','history'],['技能与方法','skills','game','archive','compare','workflow','lessons'],['工程档案','projects','guide','tests'],['关于笔记','maintain']]
+const groups=[['我的习惯','profile'],['共同经历','pixel','valley','origin','history'],['技能与方法','skills','game','archive','compare','workflow','lessons'],['工程档案','projects','guide','tests'],['关于笔记','quick','maintain']]
 const extra=[...pages.keys()].filter(k=>k.startsWith('note-'))
 if(extra.length)groups.push(['后续笔记',...extra])
 const screenBox=$('#screen'), finder=$('#finder')

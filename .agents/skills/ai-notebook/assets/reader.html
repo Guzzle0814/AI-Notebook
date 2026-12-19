@@ -140,7 +140,7 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 'use strict'
 const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q))
 const pages=new Map(all('template[data-page]').map(t=>[t.dataset.page,t]))
-const groups=[['我的习惯','profile'],['共同经历','pixel','valley','origin','history'],['技能与方法','skills','game','archive','compare','workflow','lessons'],['工程档案','projects','guide','tests'],['关于笔记','maintain']]
+const groups=[['我的习惯','profile'],['共同经历','pixel','valley','origin','history'],['技能与方法','skills','game','archive','compare','workflow','lessons'],['工程档案','projects','guide','tests'],['关于笔记','quick','maintain']]
 const extra=[...pages.keys()].filter(k=>k.startsWith('note-'))
 if(extra.length)groups.push(['后续笔记',...extra])
 const screenBox=$('#screen'), finder=$('#finder')

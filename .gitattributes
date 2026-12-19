@@ -3,6 +3,8 @@
 *.html text eol=lf
 *.py text eol=lf
 *.yaml text eol=lf
+ai/*.cjs text eol=lf
+ai/*.tsv text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
 projects/3d/** -text -diff

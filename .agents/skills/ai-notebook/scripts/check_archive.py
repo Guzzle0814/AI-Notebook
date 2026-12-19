@@ -81,7 +81,7 @@ def verify(root, deep=False):
     for name in required:
         if name.casefold() not in seen:
             problems.append("Not archived: " + name)
-    docs = [root / n for n in ("README.md", "PROFILE.md", "AGENTS.md", "打开笔记.html",
+    docs = [root / n for n in ("README.md", "PROFILE.md", "AGENTS.md", "AI.md", "MAINTENANCE.md", "打开笔记.html",
                                 "projects/README.md", "skills/README.md",
                                 ".agents/skills/ai-notebook/SKILL.md")]
     for part in ("journal", "methods", "skills/game-dev-loop", "projects/3d/outputs"):

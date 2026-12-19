@@ -6,6 +6,12 @@
 !/README.md
 !/PROFILE.md
 !/AGENTS.md
+!/MAINTENANCE.md
+!/AI.md
+!/ai/lookup.cjs
+!/ai/lookup.test.cjs
+!/ai/methods.tsv
+!/ai/history.tsv
 !/打开笔记.html
 !/journal/**/*.md
 !/methods/**/*.md
