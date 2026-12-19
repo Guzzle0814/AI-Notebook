@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>我和 AI 的手记</title>
+<style>
+:root{--paper:#f8f7f2;--ink:#202f2c;--muted:#596964;--line:#d9ded8;--teal:#165749;--wax:#ac542e;--cream:#f3eee0;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei UI",sans-serif}
+[hidden]{display:none!important}
+a,button{color:inherit;text-decoration:none;cursor:pointer}button,input{font:inherit}button{border:0;background:none;padding:0}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ce8052;outline-offset:4px}
+.shell{width:min(1240px,91%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#fcfbf7}
+header .shell{display:flex;align-items:center;gap:34px;justify-content:space-between;min-height:82px}
+.brand{font:700 22px var(--serif);display:flex;gap:12px;align-items:center;white-space:nowrap}
+.brand svg{width:38px;height:38px}
+nav{display:flex;align-items:center;gap:8px;justify-content:center}
+nav a{border-radius:6px;padding:7px 15px;color:#4c5b57;font-size:15px;font-weight:500;white-space:nowrap}
+nav a.current{background:#dfebe4;color:#164f43;font-weight:700}
+nav a:hover,.entry:hover,.searchOpen:hover,.match:hover,.side a:hover{color:var(--teal);background:#e8eee7}
+.searchOpen{display:flex;gap:10px;align-items:center;font-size:14px;min-width:163px;justify-content:flex-start;border:1px solid var(--line);border-radius:7px;padding:7px 11px;color:var(--muted)}
+.searchOpen svg{width:18px;height:18px}kbd{font:12px "Segoe UI",sans-serif;letter-spacing:.1px;margin-left:auto;padding-left:10px}
+main{padding-block:32px 10px}
+.hero{isolation:isolate;position:relative;overflow:hidden;border-radius:15px;background:#142b32;color:#fff}
+.hero img{width:100%;display:block;aspect-ratio:3;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(4,21,29,.83) 0%,rgba(8,24,35,.27) 29%,transparent 55%)}
+.heroTitle{position:absolute;z-index:1;display:block;bottom:0;left:0;padding:26px 34px}
+.heroTitle small{display:block;letter-spacing:2.8px;color:#fff6c9;font-size:12px;font-weight:600}
+.heroTitle h1{margin:6px 0 0;font:700 clamp(27px,3.2vw,45px)/1.35 var(--serif);letter-spacing:1px}
+.heroTitle:hover h1 span{transform:translate(4px,-4px)}
+.heroTitle span{display:inline-block;font:400 .64em "Segoe UI";vertical-align:3px;transition:transform .15s}
+.versions{display:flex;align-items:center;justify-content:center;gap:3px;color:white;position:absolute;z-index:2;bottom:28px;right:30px;background:#122f32db;backdrop-filter:blur(6px);border:1px solid #ffffff45;padding:5px 8px;border-radius:9px}
+.versions button{font:600 14px/32px "Segoe UI",sans-serif;width:32px;border-radius:5px;color:#e1edea;font-variant-numeric:tabular-nums}
+.versions button:hover{background:#ffffff26}.versions button[aria-pressed=true]{color:#203e3a;background:var(--cream)}
+.versions label{font-size:13px;color:#e5e8df;margin:0 10px 0 4px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px;margin:36px 0}
+.group{min-width:0}
+.group h2{font:700 23px/1.3 var(--serif);margin:0 0 10px;padding-bottom:14px;border-bottom:1px solid #95a79e;display:flex;align-items:baseline;gap:10px}
+.group h2 span{font:italic 19px Georgia;color:var(--wax);letter-spacing:1px}
+.group h2 a{margin-left:auto;font:14px "Microsoft YaHei UI";color:var(--teal)}
+.entry{display:flex;align-items:center;gap:15px;padding:13px 6px 13px 2px;border-bottom:1px solid var(--line)}
+.entry:last-child{border:none}
+.entry img,.tag{height:51px;width:73px;object-fit:cover;flex:none;border-radius:5px}
+.entry img{background:#d6e1d9}
+.tag{background:#e1e9e1;display:grid;place-items:center;font:bold 17px/1.2 Georgia;color:#235c50}
+.tag.ochre{color:#855434;background:#efe5d6}
+.entry b{font-size:16px;line-height:1.4;font-weight:600;display:block;overflow-wrap:anywhere}
+.entry small{display:block;font-size:13px;color:var(--muted);line-height:1.5;margin-top:4px}
+.entry:after{content:"›";margin-left:auto;color:#647b73;font:22px "Segoe UI"}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted);padding:18px 0 35px;display:flex;flex-wrap:wrap;gap:16px}
+footer a{color:var(--teal)}footer a:first-of-type{margin-left:auto}
+#reader{display:grid;grid-template-columns:230px minmax(0,810px);gap:clamp(28px,5vw,85px);align-items:start;margin:0 auto 58px;justify-content:center}
+.side{position:sticky;top:22px;padding:0 0 18px;max-height:95vh;overflow:auto}
+.side p,.eyebrow{letter-spacing:.12em;font-size:13px;font-weight:600;color:var(--wax);margin:22px 0 8px}
+.side a{display:block;line-height:1.5;font-size:14px;padding:8px 10px;border-radius:5px}
+.side a.here{background:#e0ebe4;color:#175447;font-weight:600}
+.side .return{color:var(--teal);border-bottom:1px solid var(--line);padding-left:2px}
+article{min-width:0;overflow-wrap:anywhere;font-size:17px;line-height:1.97;color:#2d3935}
+article h1,article h2{font-family:var(--serif);font-weight:bold;line-height:1.5;color:#182f2a}
+article h1{font-size:clamp(29px,3.2vw,42px);margin:0 0 20px}
+article h2{font-size:25px;border-top:1px solid var(--line);padding-top:27px;margin:36px 0 13px}
+article h3{font-size:19px;margin:28px 0 10px}
+article img{display:block;max-width:100%;height:auto;border-radius:7px;margin:18px auto;cursor:zoom-in}
+article a,.source a{color:#176452;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#17645266}
+article ul,article ol{padding-left:1.35em}article li+li{margin-top:9px}
+article blockquote{border-left:3px solid #bd7048;margin:20px 0;padding:14px 24px;color:#65452c;background:#f2ebde}blockquote p{margin:0}
+article code{background:#e8ece8;font: .88em/1.65 Consolas,monospace;white-space:pre-wrap;padding:.1em .25em;border-radius:.2em}
+article pre{background:#e8ece8;padding:16px;border-radius:7px;white-space:pre-wrap}
+.tableWrap{overflow-x:auto}
+article table{font-size:15px;border-collapse:collapse;width:100%;line-height:1.7}
+article th{background:#e5ebe5;text-align:left;color:var(--teal)}
+article td,article th{padding:10px 12px;vertical-align:top;min-width:95px;border-bottom:1px solid var(--line)}
+article table:has(img){table-layout:fixed}
+article td:has(img){padding:4px}article td img{margin:0}
+.source{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin:38px 0 0;padding:12px 0;display:flex;gap:20px;justify-content:space-between}
+dialog{border:none;color:var(--ink);padding:0;border-radius:14px;background:#fffef9;width:min(650px,93vw);box-shadow:0 25px 90px #061e2080}
+dialog::backdrop{background:#122523a6;backdrop-filter:blur(2px)}
+.inputRow{display:flex;align-items:center;padding:20px;gap:16px;border-bottom:1px solid var(--line)}
+input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px solid var(--line);font-size:17px}
+#results{padding:8px 16px;max-height:62vh;overflow:auto}#results p{margin:9px}
+.match{display:block;padding:10px;border-bottom:1px solid var(--line)}
+.match small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.x{font:28px Arial;color:var(--teal);width:34px;line-height:34px}
+#screen{width:max-content;max-width:96vw;max-height:96vh;background:#142422}
+#screen img,#screen video{display:block;max-width:94vw;max-height:86vh;object-fit:contain;margin:auto}
+#screen .bar{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;color:#fff;font-size:14px}
+#screen .x{color:#fff}
+@media(max-width:1080px){header .shell{gap:12px}.searchOpen{min-width:0}.searchOpen kbd{display:none}nav a{padding:6px 10px}.row{gap:20px}.heroTitle{padding:24px}.versions{right:20px;bottom:20px}.versions button{width:28px}.versions label{display:none}.entry{gap:10px}.entry b{font-size:15px}.entry img,.tag{width:58px;height:44px}}
+@media(max-width:900px){.row{grid-template-columns:1fr 1fr;gap:30px}.group:first-child{grid-column:1/-1}.group:first-child .entry{gap:15px}.heroTitle h1{font-size:26px}.shell{width:92%}header .shell{flex-wrap:wrap;gap:7px;padding:16px 0 9px}header nav{order:3;width:100%;justify-content:space-between}.brand{font-size:20px}.brand svg{width:32px;height:32px}main{padding-top:19px}.heroTitle{padding:17px}.versions{bottom:14px;right:14px}#reader{display:block}.side{display:none}.hero img{aspect-ratio:2.6}}
+@media(max-width:690px){.row{display:block;margin:18px 0}.group{margin:26px 0}.group h2{font-size:21px;margin-bottom:3px;padding-bottom:10px}.hero{border-radius:10px}.hero img{aspect-ratio:2;object-position:42% center}.hero:after{bottom:47px}.heroTitle{bottom:48px;padding:12px 14px}.heroTitle h1{font-size:clamp(20px,5.5vw,29px)}.heroTitle small{font-size:10px;letter-spacing:2px}.versions{position:relative;inset:auto;border-radius:0;padding:7px;gap:2px;border:none}.versions button{flex:1;line-height:34px}.versions label{display:block;font-size:11px;white-space:nowrap;margin:0 5px}nav{gap:1px}nav a{padding:6px 5px;font-size:13px}.entry b{font-size:16px}.entry img,.tag{width:76px;height:50px}.entry{gap:14px}.searchOpen{font-size:13px}article{font-size:16px}article h2{font-size:22px}article h1{font-size:28px}article table{font-size:14px}article td,article th{padding:7px;min-width:76px}footer{gap:10px;font-size:12px}}
+.jump{display:none}
+@media(max-width:900px){.jump{display:block;border-bottom:1px solid var(--line);margin:0 0 15px;color:var(--teal);font-size:14px}.jump summary{cursor:pointer;padding-bottom:10px}.jump a{display:block;border-top:1px solid var(--line);padding:9px 0}.jump a.here{font-weight:700}}
+@media(max-width:690px){article table:has(img) td img{width:100%}.heroTitle{padding-top:8px}.heroTitle small{text-shadow:0 1px 5px #000}}
+</style>
+</head>
+<body>
+<header><div class="shell">
+<a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#185347"/><path d="M7 10q7-1 12 3v18q-4-4-12-3zM33 10q-7-1-12 3v18q5-4 12-3z" fill="#fff5d9"/><path d="M25 9h5v12l-2.5-2-2.5 2z" fill="#d3744c"/></svg>我和 AI 的手记</a>
+<nav aria-label="笔记目录"><a href="#home">首页</a><a href="#profile">我的习惯</a><a href="#valley">共同经历</a><a href="#skills">AI 技能</a><a href="#projects">工程档案</a></nav>
+<button class="searchOpen" id="searchOpen"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索笔记<kbd>Ctrl K</kbd></button>
+</div></header>
+<main class="shell">
+<section id="home">
+<div class="hero">
+<img id="vista" alt="第 8 版，雾汀的峡谷与卧榻" src="projects/3d/outputs/Cloudfall/Preview/History/Vista8.png" fetchpriority="high">
+<a class="heroTitle" href="#valley"><small>2026 年 12 月　 /　共同经历 02</small><h1>从一间酒馆到《雾汀》 <span>↗</span></h1></a>
+<div class="versions" role="group" aria-label="切换雾汀的八个版本"><label>同机位对比</label></div>
+</div>
+<div class="row">
+<section class="group"><h2><span>01</span>共同记录<a href="#profile">我的习惯 ↗</a></h2>
+<a class="entry" href="#pixel"><img src="projects/early/hall.png" alt=""><div><b>从选参考图到走进酒馆</b><small>12 月 16–18 日 · 像素美术与实机</small></div></a>
+<a class="entry" href="#valley"><img src="projects/3d/outputs/Cloudfall/Preview/Moonlight.png" alt=""><div><b>第一人称酒馆与《雾汀》</b><small>12 月 18–19 日 · 两次 3D 场景实验</small></div></a>
+<a class="entry" href="#origin"><span class="tag ochre">01</span><div><b>为什么给自己建这本笔记</b><small>12 月 19 日 · 长期协作的起点</small></div></a>
+</section>
+<section class="group"><h2><span>02</span>AI 技能<a href="#skills">看用法 ↗</a></h2>
+<a class="entry" href="#game"><span class="tag">3D</span><div><b>游戏自主开发</b><small>game-dev-loop</small></div></a>
+<a class="entry" href="#archive"><span class="tag">Aa</span><div><b>私人协作笔记</b><small>ai-notebook</small></div></a>
+<a class="entry" href="#compare"><span class="tag ochre">A/B</span><div><b>怎样用样本理解需求</b><small>方法笔记 · 从选图开始</small></div></a>
+</section>
+<section class="group"><h2><span>03</span>工程原件<a href="#projects">打开指南 ↗</a></h2>
+<a class="entry" href="#projects/0"><img src="projects/3d/outputs/Entry.png" alt=""><div><b>第一人称酒馆</b><small>EmberInn · Unity 双场景</small></div></a>
+<a class="entry" href="#projects/1"><img src="projects/3d/outputs/Cloudfall/Preview/Field3.png" alt=""><div><b>雾汀</b><small>Cloudfall · Blender 与 Unity</small></div></a>
+<a class="entry" href="#projects/2"><img src="projects/early/town.png" alt=""><div><b>像素酒馆 · 早期原型</b><small>5 份工程及暮灯酒馆试玩包</small></div></a>
+</section>
+</div></section>
+<div id="reader" hidden>
+<aside class="side"><a class="return" href="#home">←　返回笔记首页</a><div id="toc"></div></aside>
+<div style="min-width:0"><details class="jump"><summary>切换篇目</summary><div id="mobileToc"></div></details><article id="article"></article>
+<div class="source"><a href="#home">← 首页</a><a id="raw" href="README.md">查看原文档 ↗</a></div></div>
+</div>
+<footer>本地私人档案　·　AI-Notebook<a href="#maintain">维护说明</a><a href="README.md">文件索引 ↗</a></footer>
+</main>
+<dialog id="finder"><div class="inputRow"><input id="q" placeholder="搜索偏好、经历、技能或工程…" aria-label="搜索笔记"><button class="x" aria-label="关闭搜索">×</button></div><div id="results"></div></dialog>
+<dialog id="screen"><div id="media"></div><div class="bar"><span id="caption"></span><button class="x" aria-label="关闭预览">×</button></div></dialog>
+<!--PAGES-->
+<script>
+'use strict'
+const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q))
+const pages=new Map(all('template[data-page]').map(t=>[t.dataset.page,t]))
+const groups=[['我的习惯','profile'],['共同经历','pixel','valley','origin','history'],['技能与方法','skills','game','archive','compare','workflow','lessons'],['工程档案','projects','guide','tests'],['关于笔记','maintain']]
+const extra=[...pages.keys()].filter(k=>k.startsWith('note-'))
+if(extra.length)groups.push(['后续笔记',...extra])
+const screenBox=$('#screen'), finder=$('#finder')
+const elem=(name,parent,text='')=>{const a=document.createElement(name);a.textContent=text;parent.append(a);return a}
+function show(i) {
+  all('.versions button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n+1===i)))
+  $('#vista').src='projects/3d/outputs/Cloudfall/Preview/History/Vista'+i+'.png'
+  $('#vista').alt='第 '+i+' 版，雾汀的峡谷与卧榻'
+}
+for(let i=1;i<=8;i++){
+  const b=elem('button',$('.versions'),i);b.title='切到第 '+i+' 版';b.setAttribute('aria-label',b.title);b.onclick=()=>show(i)
+}
+show(8)
+function route(){
+  let [id,part]=location.hash.slice(1).split('/')
+  if(!pages.has(id))id='home'
+  const t=pages.get(id)
+  const group=groups.find(g=>g.includes(id))?.[0]||'首页'
+  all('nav a').forEach(a=>{
+    const current=a.textContent===group||(group==='技能与方法'&&a.hash==='#skills')
+    a.classList.toggle('current',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+  })
+  $('#home').hidden=!!t;$('#reader').hidden=!t
+  document.title=t?t.dataset.title+' · 我和 AI 的手记':'我和 AI 的手记'
+  $('#article').replaceChildren();$('#toc').replaceChildren()
+  if(t){
+    $('#article').append(t.content.cloneNode(true));$('#raw').href=t.dataset.file
+    for(const [label,...set] of groups){
+      elem('p',$('#toc'),label)
+      for(const slug of set){
+        const dest=pages.get(slug)
+        const link=elem('a',$('#toc'),dest.dataset.title);link.href='#'+slug
+        if(slug===id)link.className='here'
+      }
+    }
+    $('.jump').open=false
+    $('#mobileToc').replaceChildren(...all('#toc a').map(a=>a.cloneNode(true)))
+    for(const el of all('#article img')){
+      el.tabIndex=0;el.setAttribute('role','button');el.title='放大查看原图'
+      el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}
+    }
+    if(id==='projects'&&part!==undefined){
+      const list=all('#article h2')
+      if(list[Number(part)]){
+        all('#article img').forEach(im=>im.style.aspectRatio=im.getAttribute('src').endsWith('Welcome.png')?'3':'16/9')
+        requestAnimationFrame(()=>list[Number(part)].scrollIntoView({block:'start'}))
+      }
+    }
+  }
+  window.scrollTo({top:0,behavior:'instant'})
+}
+const index=[...pages].map(([id,t])=>({id,title:t.dataset.title,text:t.content.textContent.replace(/\s+/g,' ').trim()}))
+function search(){
+  const term=$('#q').value.trim().toLowerCase();const box=$('#results')
+  box.replaceChildren()
+  for(const p of index){
+    const pos=p.text.toLowerCase().indexOf(term)
+    if(pos<0&&!p.title.toLowerCase().includes(term))continue
+    const a=elem('a',box,p.title);a.className='match';a.href='#'+p.id
+    if(term)elem('small',a,(pos>20?'…':'')+p.text.slice(Math.max(0,pos-20),Math.max(pos,0)+48)+'…')
+    a.onclick=()=>finder.close()
+  }
+  if(!box.children.length)elem('p',box,'没有找到对应记录。可以试试“酒馆”“步速”或“LoRA”。')
+}
+function find(){finder.showModal();$('#q').value='';search();$('#q').focus()}
+$('#searchOpen').onclick=find;$('#q').oninput=search
+$('#q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('#results a')?.click()}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!screenBox.open&&!finder.open)find()}})
+for(const d of [screenBox,finder]){
+ d.querySelector('button.x').onclick=()=>d.close()
+ d.addEventListener('click',e=>{if(e.target===d)d.close()})
+}
+screenBox.onclose=()=>{$('#media').replaceChildren()}
+$('#article').addEventListener('click',e=>{
+  const el=e.target.closest('img,a')
+  if(!el)return
+  const src=el.getAttribute('src')||el.getAttribute('href')||''
+  if(!/\.(png|jpg|webp|mp4)$/i.test(src))return
+  e.preventDefault()
+  const movie=/\.mp4$/i.test(src)
+  const media=elem(movie?'video':'img',$('#media'))
+  if(movie){media.muted=true;media.controls=true;media.preload='metadata'}
+  else media.alt=el.alt||el.textContent
+  media.src=src;$('#caption').textContent=el.alt||el.textContent
+  screenBox.showModal()
+})
+window.addEventListener('hashchange',route)
+route()
+</script>
+</body>
+</html>

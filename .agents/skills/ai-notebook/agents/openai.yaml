@@ -1,0 +1,4 @@
+interface:
+  display_name: "私人协作笔记"
+  short_description: "按需回看共同经历，整理协作偏好、可复用的工作方法和可恢复的工程档案"
+  default_prompt: "使用 $ai-notebook 回顾这次协作，按实际证据更新笔记并核对归档。"
