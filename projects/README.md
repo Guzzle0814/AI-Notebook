@@ -26,6 +26,12 @@
 
 [Ember](early/Ember.png) · [Ember2](early/Ember2.png) · [晴溪镇](early/Hearth.png) · [暮灯酒馆](early/hall.png) · [夜景](early/night.png) · [小镇](early/town.png) · [暮灯酒馆 Windows 试玩包](early/LanternInn-Windows.zip)
 
+## 附录　像素试画和早期设计
+
+[58 张原图与参数](pixel-lab.md) · [早期设计](early/Design.md) · [进度原稿](early/Progress.md.txt) · [收尾复盘](early/Review.md.txt) · [暮灯酒馆说明](early/Lantern.md.txt)
+
+试画册收录 18 张底模对照、20 张训练样本、4 张雪景、2 张人物、2 张重绘输入和 12 张重绘结果。四份游戏生成记录另有单独入口。自训权重独立备份，第三方模型不在里面。原始记录按当时的目录书写，纯文本里的相对路径只作出处。
+
 ## 保留了什么
 
 - 保留源资产、程序、Unity 的 Assets、Packages 与 ProjectSettings，包括资源 .meta 文件。保留两款独立程序运行所需的文件和原有展示材料。排除了 Library、Logs、UserSettings、安装器和工具缓存。首次打开工程可能需要本机包缓存或联网获取依赖。

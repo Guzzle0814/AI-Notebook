@@ -1,0 +1,41 @@
+{
+  "job": {
+    "name": "lock-play0-9-55-rw",
+    "weights": {
+      "rw": 0.52
+    },
+    "scene": "innshift, pixelart, top down orthographic RPG gameplay, horizontal tavern bar, tiny chibi customers sitting at wooden tables, clear aisles, innkeeper serving stew, warm amber lighting, oak floor, teal accents, 16 bit pixel art",
+    "seed": 2287,
+    "w": 1344,
+    "h": 768
+  },
+  "params": {
+    "prompt": "innshift, pixelart, top down orthographic RPG gameplay, horizontal tavern bar, tiny chibi customers sitting at wooden tables, clear aisles, innkeeper serving stew, warm amber lighting, oak floor, teal accents, 16 bit pixel art",
+    "negative_prompt": "side scrolling, side view, portrait, giant heads, empty room, low angle, isometric, vanishing point, tilted walls, text, watermark, interface, blurry",
+    "strength": 0.55,
+    "num_inference_steps": 40,
+    "guidance_scale": 5.5,
+    "original_size": [
+      768,
+      1344
+    ],
+    "target_size": [
+      768,
+      1344
+    ]
+  },
+  "seed": 2287,
+  "reference": {
+    "image": "play0-9.png",
+    "sha256": "48b5da3310bb0601a91a385341e1052575510f363d5a9477c8a55877ef5a9106",
+    "seed": 4411,
+    "metadata": "play0-9.json"
+  },
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "pipeline": "StableDiffusionXLImg2ImgPipeline",
+  "scheduler": "EulerAncestralDiscreteScheduler",
+  "files": [
+    "114334.safetensors"
+  ],
+  "seconds": 4.666610900021624
+}

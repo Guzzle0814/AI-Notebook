@@ -76,14 +76,20 @@ def verify(root, deep=False):
         "projects/3d/outputs/Cloudfall/Cloudfall.blend",
         "projects/3d/outputs/Cloudfall/Traveller.blend",
         "projects/3d/outputs/Cloudfall/Windows/Cloudfall.exe",
-        "projects/early/Unity-sources.zip", "skills/game-dev-loop/SKILL.md"
+        "projects/early/Unity-sources.zip", "projects/early/LanternInn-Windows.zip",
+        "projects/early/Design.md", "projects/pixel-lab/Research.md.txt",
+        "projects/pixel-lab/work/trainset.json", "projects/pixel-lab/work/service.json",
+        "projects/pixel-lab/references/2831184.jpg", "projects/pixel-lab/references/28204411.jpg",
+        "projects/pixel-lab/references/26086128.jpg",
+        "skills/game-dev-loop/SKILL.md"
     ]
     for name in required:
         if name.casefold() not in seen:
             problems.append("Not archived: " + name)
     docs = [root / n for n in ("README.md", "PROFILE.md", "AGENTS.md", "AI.md", "MAINTENANCE.md", "打开笔记.html",
-                                "projects/README.md", "skills/README.md",
-                                ".agents/skills/ai-notebook/SKILL.md")]
+                                "projects/README.md", "projects/pixel-lab.md", "projects/early/Design.md",
+                                "book/SUMMARY.md", "skills/README.md", ".agents/skills/ai-notebook/SKILL.md")]
+    docs.extend(p for p in (root / ".agents/skills").glob("*/SKILL.md") if p not in docs)
     for part in ("journal", "methods", "skills/game-dev-loop", "projects/3d/outputs"):
         docs.extend((root / part).rglob("*.md"))
     docs.append(root / "projects/3d/outputs/Cloudfall/导览.html")

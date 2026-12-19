@@ -75,6 +75,7 @@ article th{background:#e5ebe5;text-align:left;color:var(--teal)}
 article td,article th{padding:10px 12px;vertical-align:top;min-width:95px;border-bottom:1px solid var(--line)}
 article table:has(img){table-layout:fixed}
 article td:has(img){padding:4px}article td img{margin:0}
+article td img[src*="/references/"]{width:100%;aspect-ratio:2/3;object-fit:contain;background:#e8ece9}
 .source{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin:38px 0 0;padding:12px 0;display:flex;gap:20px;justify-content:space-between}
 dialog{border:none;color:var(--ink);padding:0;border-radius:14px;background:#fffef9;width:min(650px,93vw);box-shadow:0 25px 90px #061e2080}
 dialog::backdrop{background:#122523a6;backdrop-filter:blur(2px)}
@@ -94,31 +95,55 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 .jump{display:none}
 @media(max-width:900px){.jump{display:block;border-bottom:1px solid var(--line);margin:0 0 15px;color:var(--teal);font-size:14px}.jump summary{cursor:pointer;padding-bottom:10px}.jump a{display:block;border-top:1px solid var(--line);padding:9px 0}.jump a.here{font-weight:700}}
 @media(max-width:690px){article table:has(img) td img{width:100%}.heroTitle{padding-top:8px}.heroTitle small{text-shadow:0 1px 5px #000}}
+.trail,.next{font-size:14px;color:var(--muted);margin-bottom:20px}
+.next{display:flex;align-items:baseline;justify-content:space-between;gap:1em;flex-wrap:wrap;border-top:1px solid var(--line);margin:34px 0 0;padding:20px 0 0}
+.sectionId{display:inline-block;font:italic 17px Georgia;letter-spacing:.03em;margin-right:13px}
+article a.sectionId{color:var(--wax);text-decoration:none}
+article [data-section]{scroll-margin-top:18px}
+article [data-section].marked{border-color:var(--wax)}
+.topics{display:flex;gap:9px 8px;flex-wrap:wrap}
+article .topics a{background:#e9ede6;color:#2a554a;text-decoration:none;font:500 14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;border-radius:20px;padding:6px 14px}
+.topics a[aria-current],.topics a:hover{color:#fff;background:var(--teal)}
+.lead{color:#3c5149;max-width:46em;line-height:1.85;margin:-6px 0 22px}
+#count{color:var(--muted);font-size:14px;min-height:1.4em;margin:14px 0 9px}
+.chapter{border-top:1px solid #c9d3cb;padding:24px 0 19px}
+.chHead{display:grid;grid-template-columns:152px minmax(0,1fr);gap:22px;align-items:center}
+.chHead img{aspect-ratio:1.45;width:100%;height:auto;object-fit:cover;margin:0;background:var(--cream)}
+.chHead h2{font-size:22px;border:none;margin:4px 0 6px;padding:0}
+.chHead h2 a{color:var(--ink);text-decoration:none}.chHead h2 a:hover{color:var(--teal);text-decoration:underline}
+.chHead p{margin:0;color:#475751;font-size:15px;line-height:1.75}
+.chHead small{font-size:13px;color:var(--wax);display:block;line-height:1.4}
+.chapter details{margin:9px 0 0 174px}
+.chapter summary{cursor:pointer;color:var(--teal);font-size:14px}
+article .sub{display:grid;grid-template-columns:52px 1fr;gap:4px;font-size:15px;padding:10px 4px;line-height:1.75;border-top:1px dashed var(--line);text-decoration:none}
+article .sub:hover{background:#e8eee7}.sub small{font-size:14px;color:var(--muted);display:block}
+.sub span{color:var(--wax);font:italic 15px/1.75 Georgia}
+@media(max-width:650px){.chHead{grid-template-columns:85px minmax(0,1fr);gap:13px;align-items:start}.chHead img{margin-top:4px;aspect-ratio:.92}.chHead h2{font-size:19px}.chHead p{font-size:14px}.chapter details{margin:12px 0 0}.chHead small{font-size:12px}.topics{gap:6px}article .topics a{font-size:13px;padding:6px 11px}.lead{margin-top:0}.chapter{padding:18px 0}}
 </style>
 </head>
 <body>
 <header><div class="shell">
 <a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#185347"/><path d="M7 10q7-1 12 3v18q-4-4-12-3zM33 10q-7-1-12 3v18q5-4 12-3z" fill="#fff5d9"/><path d="M25 9h5v12l-2.5-2-2.5 2z" fill="#d3744c"/></svg>我和 AI 的手记</a>
-<nav aria-label="笔记目录"><a href="#home">首页</a><a href="#profile">我的习惯</a><a href="#valley">共同经历</a><a href="#skills">AI 技能</a><a href="#projects">工程档案</a></nav>
+<nav aria-label="笔记目录"><a href="#home">首页</a><a href="#profile">我的习惯</a><a href="#book">共同经历</a><a href="#skills">AI 技能</a><a href="#projects">工程档案</a></nav>
 <button class="searchOpen" id="searchOpen"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索笔记<kbd>Ctrl K</kbd></button>
 </div></header>
 <main class="shell">
-<section id="home">
+<section id="frontPage">
 <div class="hero">
 <img id="vista" alt="第 8 版，雾汀的峡谷与卧榻" src="projects/3d/outputs/Cloudfall/Preview/History/Vista8.png" fetchpriority="high">
-<a class="heroTitle" href="#valley"><small>2026 年 12 月　 /　共同经历 02</small><h1>从一间酒馆到《雾汀》 <span>↗</span></h1></a>
+<a class="heroTitle" href="#valley"><small>2026 年 12 月　 /　共同经历 03</small><h1>从一间酒馆到《雾汀》 <span>↗</span></h1></a>
 <div class="versions" role="group" aria-label="切换雾汀的八个版本"><label>同机位对比</label></div>
 </div>
 <div class="row">
-<section class="group"><h2><span>01</span>共同记录<a href="#profile">我的习惯 ↗</a></h2>
-<a class="entry" href="#pixel"><img src="projects/early/hall.png" alt=""><div><b>从选参考图到走进酒馆</b><small>12 月 16–18 日 · 像素美术与实机</small></div></a>
-<a class="entry" href="#valley"><img src="projects/3d/outputs/Cloudfall/Preview/Moonlight.png" alt=""><div><b>第一人称酒馆与《雾汀》</b><small>12 月 18–19 日 · 两次 3D 场景实验</small></div></a>
-<a class="entry" href="#origin"><span class="tag ochre">01</span><div><b>为什么给自己建这本笔记</b><small>12 月 19 日 · 长期协作的起点</small></div></a>
+<section class="group"><h2><span>01</span>共同记录<a href="#book">按主题翻阅 ↗</a></h2>
+<a class="entry" href="#pixel"><img src="projects/early/hall.png" alt=""><div><b>从远征的食材到一盘菜</b><small>第 01 章 · 五次玩法试验</small></div></a>
+<a class="entry" href="#lab"><img src="projects/pixel-lab/outputs/CheckpointTrial/129879-2.png" alt=""><div><b>夜里消失的那扇门</b><small>第 02 章 · 像素美术与实机</small></div></a>
+<a class="entry" href="#book"><img src="projects/3d/outputs/Cloudfall/Preview/Moonlight.png" alt=""><div><b>翻开全部章节</b><small>按经历、主题或关键决定回看</small></div></a>
 </section>
 <section class="group"><h2><span>02</span>AI 技能<a href="#skills">看用法 ↗</a></h2>
-<a class="entry" href="#game"><span class="tag">3D</span><div><b>游戏自主开发</b><small>game-dev-loop</small></div></a>
-<a class="entry" href="#archive"><span class="tag">Aa</span><div><b>私人协作笔记</b><small>ai-notebook</small></div></a>
-<a class="entry" href="#compare"><span class="tag ochre">A/B</span><div><b>怎样用样本理解需求</b><small>方法笔记 · 从选图开始</small></div></a>
+<a class="entry" href="#skills/0"><span class="tag">01</span><div><b>通用 · 研究与交付</b><small>怎样自主学习和实测</small></div></a>
+<a class="entry" href="#skills/1"><span class="tag">02</span><div><b>领域 · 开发与归档</b><small>游戏原型和私人笔记</small></div></a>
+<a class="entry" href="#skills/2"><span class="tag ochre">A/B</span><div><b>具体 · 视觉样本对照</b><small>从选图到实际使用尺寸</small></div></a>
 </section>
 <section class="group"><h2><span>03</span>工程原件<a href="#projects">打开指南 ↗</a></h2>
 <a class="entry" href="#projects/0"><img src="projects/3d/outputs/Entry.png" alt=""><div><b>第一人称酒馆</b><small>EmberInn · Unity 双场景</small></div></a>
@@ -146,6 +171,7 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 <p><strong>接手后把结果做实。</strong> 在授权范围内自主选工具、查资料、测试、排错和比较方案。给我看可检查的结果，讲清做到了什么、没做到什么、有什么取舍。涉及安装、登录、付费、管理员权限、对外发布或重要系统改动，仍然先确认。</p>
 <p><strong>记住经历，也保留原件。</strong> 我希望留下三类东西。第一类是我自己的工作习惯和我们共同的图文记录，第二类是 AI 可以复用的工作流程，第三类是能重新打开的工程、文档和成品。当前采用本机 Git 仓库。</p>
 <p><strong>人和 AI 分开读。</strong> 我喜欢能翻阅图文的 HTML，回看时希望细节都在。AI 接手新项目时先知道必要的事就好。我明确想让 AI 了解之前发生过什么时，再把那段经历展开。不要因为笔记变厚，就给每个新项目带上一大串往事。</p>
+<p><strong>想回看时可以只翻一章。</strong> 先给我总览、各阶段和主题，再按我点名的章节展开。通用工作方式、某个领域的流程和一项具体操作应当能分开找。一条听来的方法要和我们亲自做过的经验区分开。</p>
 <h2>已经一起接触过什么</h2>
 <p>我们讨论过 Git、Unity、Blender、底模、LoRA、Skill 和多个 Agent 的分工。用已有例子帮助讲解，别仅凭我以前问过某个词就推断我已掌握或仍不了解。</p>
 <h2>哪些认识有适用范围</h2>
@@ -155,25 +181,57 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 <p>现在的明确表达优先。更新现行偏好，保留重要变化的来由。AI 的归纳要注明依据，不能代替我的表态。</p>
 <p><a href="#home">返回首页</a></p>
 </template>
-<template data-page="pixel" data-title="从一张好看的图，到玩家能走进去的酒馆" data-file="journal/2026-12-tavern.md"><h1>从一张好看的图，到玩家能走进去的酒馆</h1>
+<template data-page="book" data-title="共同经历 · 章节与主题" data-file="book/SUMMARY.md"><div class="eyebrow">共同经历　 /　5 章　26 节</div><h1>从哪里翻起</h1><p class="lead">从想看客人吃上远征带回的食材，到用实际画面挑美术、走进 3D 场景，再到保存协作经验。12 月 18–19 日的主线是学会判断 AI 做出的东西能否用、怎样验证、日后怎样找回。16–17 日的原型交代了这段经历的来由。</p><div class="topics" aria-label="按主题查看"><a data-filter="0" href="#book">全部</a><a data-filter="1" href="#book/1">玩法原型</a><a data-filter="2" href="#book/2">像素美术</a><a data-filter="3" href="#book/3">生成模型</a><a data-filter="4" href="#book/4">审美与镜头</a><a data-filter="5" href="#book/5">3D 场景</a><a data-filter="6" href="#book/6">AI 协作</a><a data-filter="7" href="#book/7">测试验收</a><a data-filter="8" href="#book/8">长期记忆</a><a data-filter="9" href="#book/9">技能与方法</a></div><p id="count" aria-live="polite"></p><section class="chapter"><div class="chHead"><img width="152" height="99" src="projects/early/hall.png" alt="第 01 章代表画面"><div><small>第 01 章　·　12 月 16–18 日 · 前奏</small><h2><a href="#pixel">从远征的食材到桌上的一盘菜</a></h2><p>五次原型逐步接通酒馆、远征和小镇。评价美术的标准也从第一印象变成了玩家能否看懂一间正在营业的店。</p></div></div><details><summary>查看本章 7 节</summary><a class="sub" data-tags="1" href="#pixel/01.01"><span>01.01</span><div><strong>我们当时想知道什么</strong><small>客人点菜和队伍远征，能否通过一道菜连成一次体验？</small></div></a><a class="sub" data-tags="1 7" href="#pixel/01.02"><span>01.02</span><div><strong>一条玩法怎么分成五次试验</strong><small>从工具验证、供货和扩桌，走到能在镇上移动的试玩版。</small></div></a><a class="sub" data-tags="2 4 6" href="#pixel/01.03"><span>01.03</span><div><strong>先让我挑图</strong><small>先由人按第一眼感觉选择，再由 AI 提出有待验证的解释。</small></div></a><a class="sub" data-tags="1 2 4" href="#pixel/01.04"><span>01.04</span><div><strong>我想看游戏里是什么样</strong><small>参考的是空间与镜头。能否辨认出餐口和通道成了判断条件。</small></div></a><a class="sub" data-tags="6 8" href="#pixel/01.05"><span>01.05</span><div><strong>先保留经验，暂停开发</strong><small>试玩版保留，项目暂停，已结束的任务不自动延续。</small></div></a><a class="sub" data-tags="1 2 3 7" href="#pixel/01.06"><span>01.06</span><div><strong>哪些画面真的进了游戏</strong><small>生成图承担静态部分，玩家、家具和镇上的房屋分开制作。</small></div></a><a class="sub" data-tags="6" href="#pixel/01.07"><span>01.07</span><div><strong>我们各自投入了什么</strong><small>人调整方向并给出案例，AI 整理、试做、实测，也曾偏离问题。</small></div></a></details></section><section class="chapter"><div class="chHead"><img width="152" height="99" src="projects/pixel-lab/outputs/CheckpointTrial/129879-2.png" alt="第 02 章代表画面"><div><small>第 02 章　·　12 月 18 日</small><h2><a href="#lab">把选中的感觉带进游戏</a></h2><p>从三张首选图到两轮 LoRA 和三款底模。同一扇门到了夜里消失，暴露出单张好看与连续场景之间的距离。</p></div></div><details><summary>查看本章 6 节</summary><a class="sub" data-tags="2 3 7" href="#lab/02.01"><span>02.01</span><div><strong>门口怎么生起了火</strong><small>同一种子、同一组权重，白天的后门到了夜晚变成了壁炉。</small></div></a><a class="sub" data-tags="2 4" href="#lab/02.02"><span>02.02</span><div><strong>三张图里，哪一点值得带回来</strong><small>街区的陈设、灯笼的节奏、小屋的亮门分别给了大厅一个可试的方向。</small></div></a><a class="sub" data-tags="2 3" href="#lab/02.03"><span>02.03</span><div><strong>底模、LoRA 和那台显卡</strong><small>从一组雪景理解底模和微调。缺少同条件对照，无法归因于算力。</small></div></a><a class="sub" data-tags="2 3" href="#lab/02.04"><span>02.04</span><div><strong>两次微调和一个遗漏</strong><small>8 张外景、12 张室内，两轮各 120 步。窗光也许在样本和图注里就很少。</small></div></a><a class="sub" data-tags="2 3 7" href="#lab/02.05"><span>02.05</span><div><strong>把大厅固定下来之后</strong><small>重绘保住了桌沿，却改变了后柜台的客人。分开验收布局和营业状态。</small></div></a><a class="sub" data-tags="2 3 4" href="#lab/02.06"><span>02.06</span><div><strong>同样要一间大厅，三个底模给了什么</strong><small>18 张配置对照，四份落地记录。背景能用，营业地图仍要分层。</small></div></a></details></section><section class="chapter"><div class="chHead"><img width="152" height="99" src="projects/3d/outputs/Cloudfall/Preview/History/Vista8.png" alt="第 03 章代表画面"><div><small>第 03 章　·　12 月 18–19 日</small><h2><a href="#valley">让画面外也有路可走</a></h2><p>第一人称酒馆用故障样本复核步行。《雾汀》从一幅插画走到能探索的山谷，留下八版同角度对照。</p></div></div><details><summary>查看本章 4 节</summary><a class="sub" data-tags="4 5" href="#valley/03.01"><span>03.01</span><div><strong>当时为什么想试 3D</strong><small>想保留桌椅和墙的位置，再改变光线和机位。</small></div></a><a class="sub" data-tags="5 7" href="#valley/03.02"><span>03.02</span><div><strong>第一间房，怎样知道它真的能走进去</strong><small>零步速也能通过不穿墙测试。加上移动距离才能发现问题。</small></div></a><a class="sub" data-tags="4 5 7" href="#valley/03.03"><span>03.03</span><div><strong>另一扇窗，《雾汀》怎么到了第八版</strong><small>从能走出来到人物、面部和湖谷，远景与近看分别验证。</small></div></a><a class="sub" data-tags="5 7 9" href="#valley/03.04"><span>03.04</span><div><strong>下次值得沿用的做法</strong><small>保留机位、路线、证据和适用范围。能走动仍不足以证明长期乐趣。</small></div></a></details></section><section class="chapter"><div class="chHead"><img width="152" height="99" src="projects/3d/outputs/Entry.png" alt="第 04 章代表画面"><div><small>第 04 章　·　12 月 18–19 日 · 协作回看</small><h2><a href="#team">让 AI 继续做，怎样知道方向没偏</a></h2><p>区分参与、暂停与改方向。回看多 Agent 的分工、学习跑偏时的纠正，以及开始用反例验证工作的方法。</p></div></div><details><summary>查看本章 4 节</summary><a class="sub" data-tags="6 8" href="#team/04.01"><span>04.01</span><div><strong>我自己去看，工作还要继续</strong><small>参与不会自动撤销委托。明确暂停后，查资料不包含继续训练。</small></div></a><a class="sub" data-tags="6" href="#team/04.02"><span>04.02</span><div><strong>从四个角色收回到两个</strong><small>生成和审核如何交接。额度实测已取消，效率没有定论。</small></div></a><a class="sub" data-tags="2 6 9" href="#team/04.03"><span>04.03</span><div><strong>连续学习时走过的弯路</strong><small>从动画转回静态大厅。创作者的流程需要先在小样上实测。</small></div></a><a class="sub" data-tags="6 7 9" href="#team/04.04"><span>04.04</span><div><strong>怎样知道一次自主交付做到了</strong><small>把用户实际会做的动作放进验收，从步行到恢复副本。</small></div></a></details></section><section class="chapter"><div class="chHead"><img width="152" height="99" src="projects/early/town.png" alt="第 05 章代表画面"><div><small>第 05 章　·　12 月 19 日</small><h2><a href="#origin">给下一次合作留一本能翻的书</a></h2><p>聊天找不到以后，决定把人的经历、AI 可用的方法和工程原件一起保留。新项目只读短卡，想回顾时按主题挑节。</p></div></div><details><summary>查看本章 5 节</summary><a class="sub" data-tags="8" href="#origin/05.01"><span>05.01</span><div><strong>聊天找不到以后</strong><small>成品还在，为什么改变主意却很难从成品里看出来。</small></div></a><a class="sub" data-tags="8 9" href="#origin/05.02"><span>05.02</span><div><strong>三样东西要一起留下</strong><small>我的习惯与共同经历、技能与方法、能重新打开的工程。</small></div></a><a class="sub" data-tags="6 8" href="#origin/05.03"><span>05.03</span><div><strong>后来，我希望 AI 可以有两种读法</strong><small>人的图文保留细节，给助手的默认输入保持简短。</small></div></a><a class="sub" data-tags="8 9" href="#origin/05.04"><span>05.04</span><div><strong>像翻一本书那样找过去</strong><small>按主题选章节，再决定要读哪一节以及要用哪类工作流。</small></div></a><a class="sub" data-tags="7 8" href="#origin/05.05"><span>05.05</span><div><strong>一份能够带走的副本</strong><small>用相对路径、原件清单和独立的权重包说明可恢复范围。</small></div></a></details></section></template>
+<template data-page="pixel" data-title="从一张好看的图，到玩家能走进去的酒馆" data-file="journal/2026-12-tavern.md"><div class="trail"><a href="#book">共同经历</a>　/　第 01 章</div><h1>从一张好看的图，到玩家能走进去的酒馆</h1>
 <p>2026 年 12 月 16 日至 19 日 · 第一次归档 · 项目已暂停</p>
-<h2>我们当时想知道什么</h2>
+<h2 data-section="01.01"><a href="#pixel/01.01" class="sectionId" aria-label="定位到第 01.01 节">01.01</a>我们当时想知道什么</h2>
 <p>一个人能否主要通过和 AI 讨论、选方向和评价结果，把一个游戏想法变成能玩的东西？</p>
 <p>用来检验这个问题的想法很具体。玩家可以看着酒馆自己开张，派人去冒险。几天后队伍带着食材回到小镇，客人的桌上便多了一道以前没有的菜。最后一个版本把这件事落到了卖出第一份晶果派。</p>
 <p><img loading="eager" decoding="async" src="projects/early/hall.png" alt="暮灯酒馆营业实机，后墙、桌椅与角色在同一画面"></p>
+<h2 data-section="01.02"><a href="#pixel/01.02" class="sectionId" aria-label="定位到第 01.02 节">01.02</a>一条玩法怎么分成五次试验</h2>
+<p>16 日，从 PixelProbe 开始，只想确认像素素材、地图、输入和碰撞能否在 Unity 里一起跑。Ember 随后把冒险掉落接到桌上的特别菜。Ember2 追问了两个不太显眼的问题。餐桌增加到六张之后还能不能供货？钱花光以后经营会不会永久停住？</p>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>从同屏走向扩建</th>
+<th>离开酒馆，回到镇上</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/early/Ember2.png" alt="Ember2 的餐桌与战斗"></td>
+<td><img loading="eager" decoding="async" src="projects/early/town.png" alt="暮灯酒馆外的小镇"></td>
+</tr>
+</tbody></table></div>
+<p>17 日的 Hearth 把酒馆摆进晴溪镇，队伍可以跨日行动。到 18 日的 Lantern，客人、远征和供货有了一条能演示的路线。站点积累香草，商队送回来。角色可以在镇里走，大部分店铺仍然通过面板交互。这个范围让我们在做完整城市以前，先看餐桌和远征到底有没有关系。</p>
+<p>当时也谈过三周能完成多少内容、是否要经营整座镇。只有写进版本和测试的东西算已经做过。想辨认哪些还在设想中，可以读<a href="#design">当时的设计笔记</a>和<a href="projects/early/Review.md.txt">原始阶段复盘</a>。</p>
 <h2>这次最值得记住的三次转向</h2>
-<h3>先让我挑图</h3>
+<h3 data-section="01.03"><a href="#pixel/01.03" class="sectionId" aria-label="定位到第 01.03 节">01.03</a>先让我挑图</h3>
 <p>一开始 AI 忙着换生成方法。用户提醒，连喜欢什么都还没判断清楚，继续追模型精度的帮助有限。于是先做选片页，把选择交回给用户。</p>
 <p>图库后来收录了 2,081 张预览。用户从看过的图里选出 14 张，再指出印象最好的三张。热闹的微缩街区、月下的灯笼和松林里的落日小屋，画面差别很大。AI 当时的理解是，三张都让人一眼能找到一处有生活气息、愿意走近的地方。这个理解适用于当时的酒馆探索，不能推断成用户永远喜欢某种色调。</p>
-<h3>我想看游戏里是什么样</h3>
+<h3 data-section="01.04"><a href="#pixel/01.04" class="sectionId" aria-label="定位到第 01.04 节">01.04</a>我想看游戏里是什么样</h3>
 <blockquote>
 <p>我现在需要的就是这种实机的这种游戏图。</p>
 </blockquote>
 <p>用户把《Travellers Rest》当作镜头和空间关系的例子。AI 之前给出的部分概念图很难回答玩法问题。从这里开始，试画增加了几个判断标准。客人坐在哪、出餐口是否醒目、从门口到吧台有没有路、放进角色后还能不能看清桌上的东西。</p>
 <p><strong>下次再听到“像某个作品”时，先分清对方指的是视角、操作、气氛还是画法。</strong> 即使单张图很漂亮，回答不了当前问题也要换一种展示方法。</p>
-<h3>先保留经验，暂停开发</h3>
+<h3 data-section="01.05"><a href="#pixel/01.05" class="sectionId" aria-label="定位到第 01.05 节">01.05</a>先保留经验，暂停开发</h3>
 <p>用户最终把这次工作定位为一次学习 AI 开发的实践。酒馆停在可运行的 Windows 试玩版。没有恢复开发的计划或持续任务。保留下来的价值包括试错过程、能复查的结果，以及人和 AI 分别做了哪些决定。</p>
-<h2>我们各自投入了什么</h2>
+<h2 data-section="01.06"><a href="#pixel/01.06" class="sectionId" aria-label="定位到第 01.06 节">01.06</a>哪些画面真的进了游戏</h2>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>傍晚开门</th>
+<th>一天过去</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/early/hall.png" alt="营业时的大厅"></td>
+<td><img loading="eager" decoding="async" src="projects/early/night.png" alt="暮灯酒馆的夜间版本"></td>
+</tr>
+</tbody></table></div>
+<p>模型试画中，画面上的餐桌和人物是固定的。到了经营游戏里，客人得换桌，菜要端走，过道还得让玩家通过。最终主画面、后墙、菜单和集市用了生成美术。角色、家具和镇上的房屋另由程序绘制或搭建。图好看、能被放进游戏、能承担玩法，分别要拿证据。</p>
+<p>Windows 版做过模拟操作与画面检查，逻辑测试覆盖跨日、稀有料理、召回和读档。没有完整的人类通关或长期留存数据。下次要继续，先看<a href="projects/early/Lantern.md.txt">试玩说明</a>和<a href="#lab">生成图对照</a>。</p>
+<h2 data-section="01.07"><a href="#pixel/01.07" class="sectionId" aria-label="定位到第 01.07 节">01.07</a>我们各自投入了什么</h2>
 <div class="tableWrap"><table>
 <thead>
 <tr>
@@ -222,13 +280,170 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 <h2>回看依据</h2>
 <p>原项目设计与复盘见酒馆知识库的 GAME_DESIGN.md、AI_GAME_REVIEW.md 和 PROGRESS.md，复盘版本为 <code>e3faefe</code>。暮灯酒馆版本为 <code>3e776a3</code>，生成参数在 ArtRecords。模型训练日志为 train.log 和 shifttrain.log。原件留在原项目，本机位置见 LOCAL-INDEX.md。</p>
 <p><a href="#compare">从这次经历提炼的方法</a> · <a href="projects/early/Unity-sources.zip">打开早期工程包</a> · <a href="#valley">继续看 3D 实验</a> · <a href="#home">返回首页</a></p>
-</template>
-<template data-page="valley" data-title="一间能走进去的酒馆，一座改了八版的观测站" data-file="journal/2026-12-3d.md"><h1>一间能走进去的酒馆，一座改了八版的观测站</h1>
+<div class="next"><a href="#book">← 章节目录</a><a href="#lab">下一章　把选中的感觉带进游戏 →</a></div></template>
+<template data-page="lab" data-title="那扇门，怎么到了夜里就成了壁炉" data-file="journal/2026-12-pixel-lab.md"><div class="trail"><a href="#book">共同经历</a>　/　第 02 章</div><h1>那扇门，怎么到了夜里就成了壁炉</h1>
+<p>2026 年 12 月 18 日 · 像素美术实验 · 三张选片参考与本地试画，点击可放大</p>
+<h2 data-section="02.01"><a href="#lab/02.01" class="sectionId" aria-label="定位到第 02.01 节">02.01</a>门口怎么生起了火</h2>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>说好的白天</th>
+<th>说好的夜晚</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/hall0-02.png" alt="白天，后方有门，过道有人站着"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/hall1-02.png" alt="夜晚，后门的位置出现炉火，桌椅也变了"></td>
+</tr>
+</tbody></table></div>
+<p>两张图用了相同的种子和模型权重。想象玩家傍晚从镇上回来。他点着白天那扇门，现在那里烧着一炉火。这就是当时最难解决的地方。要让人相信时间过去了，得先让他相信这还是原来那间屋子。</p>
+<h2 data-section="02.02"><a href="#lab/02.02" class="sectionId" aria-label="定位到第 02.02 节">02.02</a>三张图里，哪一点值得带回来</h2>
+<blockquote>
+<p>我觉得还是这个审美的问题。</p>
+</blockquote>
+<p>第一次从四百多张里挑，留下了十四张。后来图库继续扩大到 2,081 张。这两个数对应不同阶段。用户又把其中三张单独发了回来。</p>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>微缩街区</th>
+<th>月下灯笼</th>
+<th>落日小屋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/references/2831184.jpg" alt="微缩街区，社区参考图 2831184"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/references/28204411.jpg" alt="月下灯笼，社区参考图 28204411"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/references/26086128.jpg" alt="落日小屋，社区参考图 26086128"></td>
+</tr>
+<tr>
+<td><a href="https://civitai.com/models/158081?modelVersionId=177630">OrangePumpking</a></td>
+<td><a href="https://civitai.com/models/729850?modelVersionId=816149">juankerr</a></td>
+<td><a href="https://civitai.com/models/683579?modelVersionId=765098">koronyx</a></td>
+</tr>
+</tbody></table></div>
+<p><strong>你选的是上面三张。</strong> 名字与链接沿用当时选片库记录的模型发布者。三张社区预览只供私人回看，未用于这两轮训练，未核定再分发许可。下面是当时 AI 提出的解释，只适用于这次尝试。</p>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>用户又发来的一张</th>
+<th>值得试着带进大厅的细节</th>
+<th>当时打算怎么检验</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://civitai.com/images/2831184">微缩街区 #2831184</a></td>
+<td>店招、窗格、摊位挤在一起，却分得出几家店</td>
+<td>瓶罐和锅具集中在后架，人走的地方留出来</td>
+</tr>
+<tr>
+<td><a href="https://civitai.com/images/28204411">月下灯笼 #28204411</a></td>
+<td>大片冷蓝里有几处一眼看得见的暖窗</td>
+<td>看窗、墙角和桌面的光色有没有区别</td>
+</tr>
+<tr>
+<td><a href="https://civitai.com/images/26086128">落日小屋 #26086128</a></td>
+<td>暗松林里亮着一扇门，让人想走近</td>
+<td>缩小到游戏大小，第一眼还能否找到出餐口</td>
+</tr>
+</tbody></table></div>
+<p>这些是参考图的在线出处。选片是为了表达喜好。两轮微调用的是本地自己生成的样本。后来用户拿《Travellers Rest》说明希望看到的镜头，画风依旧可以探索。见<a href="#pixel/01.04">当时说的原话</a>。</p>
+<h2 data-section="02.03"><a href="#lab/02.03" class="sectionId" aria-label="定位到第 02.03 节">02.03</a>底模、LoRA 和那台显卡</h2>
+<p>用户问过，为什么同样的模型在本机看起来像一幅模糊的油画。我们先把“同样”拆开。底模负责画出场景，LoRA 叠加特定方向的调整。即使两个人拿到同一个 LoRA，底模、输入图、提示词、采样、放大和筛选仍可能不同。</p>
+<p>当时没有拿到作者的完整制作条件，也没有用一模一样的输入在本机和云端对照。单看两张成品，无法把差别归因给 4090。下一步真正能验证的是换底模后，同一份需求会得到什么。</p>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>同一个种子 216，不加自训 LoRA</th>
+<th>加上外景第 80 步权重</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/trial0-0.png" alt="雪地木屋，院门前是雪地和小路"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/trial0-80.png" alt="木屋前出现了醒目的木道和栅栏"></td>
+</tr>
+</tbody></table></div>
+<p>这组里木道、栅栏和远山都变了。你可以喜欢右边的结果，但如果只想换一下天气，这个变化已经过头了。<a href="projects/pixel-lab/outputs/tavern/trial0-0.json">不加的参数</a> · <a href="projects/pixel-lab/outputs/tavern/trial0-80.json">第 80 步参数</a></p>
+<h2 data-section="02.04"><a href="#lab/02.04" class="sectionId" aria-label="定位到第 02.04 节">02.04</a>两次微调和一个遗漏</h2>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>实验</th>
+<th>用什么训练</th>
+<th>希望观察什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>amberhaven</td>
+<td><a href="projects/pixel-lab/work/trainset.json">8 张自生成外景和图注</a></td>
+<td>保留暮色、屋子和让人想靠近的暖光</td>
+</tr>
+<tr>
+<td>innshift</td>
+<td><a href="projects/pixel-lab/work/service.json">12 张自生成室内图和图注</a></td>
+<td>游戏视角、吧台、桌椅、服务员和客人能不能共处</td>
+</tr>
+</tbody></table></div>
+<p>两轮都是 SDXL，LoRA 秩为 8，各 120 步，分别在第 40、80、120 步保存。室内组包括五张日间大厅、五张夜间餐桌、两张厨房。只有三种图注，没单独标明冷色窗光。当时按一个简单的 RGB 条件筛查，十二张图的明显偏蓝像素各自不到 1%。蓝衣服也会被算进去，偏灰的冷色又可能漏掉。这个数字只能提醒我们回头看训练集。</p>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>红发店员试画</th>
+<th>白胡子铁匠试画</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/crew0-0.png" alt="红发、围裙和短靴"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/crew1-0.png" alt="白胡子与皮围裙"></td>
+</tr>
+</tbody></table></div>
+<p>这是两张独立角色试画。把它们缩到餐桌旁，轮廓还清不清楚、转身是否一致、能不能端着盘子走，仍需另测。不能把单张角色图当成已经完成的可玩角色。</p>
+<h2 data-section="02.05"><a href="#lab/02.05" class="sectionId" aria-label="定位到第 02.05 节">02.05</a>把大厅固定下来之后</h2>
+<p><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/floor3-2.png" alt="原图，先看两张前桌和后柜台"></p>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>同一输入，重绘强度 0.35</th>
+<th>同一输入，重绘强度 0.55</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-floor3-2-35-mix.png" alt="较低强度，柜台边还聚着人"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-floor3-2-55-mix.png" alt="较高强度，后柜台变空，客人围在前桌"></td>
+</tr>
+</tbody></table></div>
+<p>先看前桌，桌沿差距很小。再看吧台，聚在后面的人少了，中央的结构也变了。假如游戏要靠这里表现“客人在排队”，前桌几乎没动也救不了这张图。对照时要分开看空间、人数和正在发生的事。</p>
+<p>开头那组白天和夜晚也暴露了同一个问题。它们没有做到只换光线。研究记录最后提出，在同一底图上只替换 daylight 和 moonlight，先对门、四盏灯和通道，再看邻近桌面。<strong>那一组只是方案，未执行。</strong> <a href="projects/pixel-lab/Research.md.txt">当时的研究原文，第 33–35 和 51–52 节</a></p>
+<h2 data-section="02.06"><a href="#lab/02.06" class="sectionId" aria-label="定位到第 02.06 节">02.06</a>同样要一间大厅，三个底模给了什么</h2>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>All in one Pixel Model</th>
+<th>Dreamshaper PixelArt</th>
+<th>Fantasy World</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/34-0.png" alt="酒馆外立面，和要求的室内不符"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/129879-0.png" alt="室内餐桌和窗边的客人，镜头靠近人物"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/11031-0.png" alt="低处仰望横梁和柜台"></td>
+</tr>
+<tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/34-2.png" alt="色块分明的湖边房屋"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/129879-2.png" alt="暮色、粉树和水中倒影"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/11031-2.png" alt="柔光下的尖顶小楼"></td>
+</tr>
+</tbody></table></div>
+<p>上下两排分别要求大厅和小镇，种子都是 814。第一列按模型用法多加了一个触发词。这是三套实际配置的比较。第一排没有一张适合直接当营业地图。第二排却很容易看出，哪些光线和远景可以拿来做题图。</p>
+<p>最后的暮灯酒馆留下四份生成记录，都指向 Dreamshaper PixelArt v1.0。自训的两组权重没有进入这个版本。图是背景的一部分，玩家真正操作的世界由 Unity 承担。</p>
+<p><img loading="eager" decoding="async" src="projects/early/hall.png" alt="实际游戏里的大厅"></p>
+<p><a href="#plates">逐组看全部试画与参数</a> · <a href="#pixel/01.06">角色和家具如何落进游戏</a> · <a href="#book">回到共同经历</a></p>
+<div class="next"><a href="#book">← 章节目录</a><a href="#valley">下一章　让画面外也有路可走 →</a></div></template>
+<template data-page="valley" data-title="一间能走进去的酒馆，一座改了八版的观测站" data-file="journal/2026-12-3d.md"><div class="trail"><a href="#book">共同经历</a>　/　第 03 章</div><h1>一间能走进去的酒馆，一座改了八版的观测站</h1>
 <p>2026 年 12 月 18–19 日 · EmberInn 与 Cloudfall · 两次 3D 场景实验</p>
 <p><img loading="eager" decoding="async" src="projects/3d/outputs/Cloudfall/Cloudfall.png" alt="雾汀观测站，远处是瀑布与湖谷"></p>
-<h2>当时为什么想试 3D</h2>
+<h2 data-section="03.01"><a href="#valley/03.01" class="sectionId" aria-label="定位到第 03.01 节">03.01</a>当时为什么想试 3D</h2>
 <p>像素酒馆里，我们努力让模型画出同一个房间。换个时间、稍微改一句提示词，后门就可能换成壁炉。于是有了另一个值得尝试的问题。把桌椅、墙、人物和地形做成真实的立体物件，能不能在同一空间里改镜头、换光线、走到画面之外？</p>
-<h2>第一间房，怎样知道它真的能走进去</h2>
+<h2 data-section="03.02"><a href="#valley/03.02" class="sectionId" aria-label="定位到第 03.02 节">03.02</a>第一间房，怎样知道它真的能走进去</h2>
 <p>最初用户只想要一个简单酒馆，接着追问是否真的立体，又提出增加人物、细节和第一人称步行。原来的全景图可以回答“好不好看”，后来还要回答“从入口到壁炉能不能走得过去”。</p>
 <div class="tableWrap"><table>
 <thead>
@@ -246,7 +461,7 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 <p><strong>最值得保留的一次失败测试</strong>　正常情况下，角色一秒走了 2.35 米。把测试副本的步速故意设为零，角色当然也没有穿墙。只验“没穿墙”，连完全走不动的版本都会通过。补进行进距离之后，测试才会拒绝它。</p>
 <p>这次的经验适用于别的任务。验证一项工具时，除了检查它有没有犯错，还要确认使用者想做的事确实完成了。比如验证归档时，既要看到文件都在，也要试着从另一份副本把工程找回来。</p>
 <p><a href="projects/3d/outputs/Bar.png">回看吧台</a> · <a href="projects/3d/outputs/Hearth.png">回看壁炉</a> · <a href="#lessons">当时的故障实验</a></p>
-<h2>另一扇窗，《雾汀》怎么到了第八版</h2>
+<h2 data-section="03.03"><a href="#valley/03.03" class="sectionId" aria-label="定位到第 03.03 节">03.03</a>另一扇窗，《雾汀》怎么到了第八版</h2>
 <p>这一次从一张宽幅插画出发。除了原画里能看见的卧榻、午睡者和山谷，还要构思镜头背后的值班室、木廊和通往观景台的路。玩家操控的是另一位背包旅人。</p>
 <div class="tableWrap"><table>
 <thead>
@@ -292,20 +507,75 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 </tbody></table></div>
 <p>第八版最初的石拱偏厚，浅滩还遮住了水道。换到湖心和望远镜的角度复核之后才看清问题。修正后，同时保留了远景和近景的证据。</p>
 <p><img loading="eager" decoding="async" src="projects/3d/outputs/Cloudfall/Preview/Field3.png" alt="从湖心看石拱"></p>
-<h2>下次值得沿用的做法</h2>
+<h2 data-section="03.04"><a href="#valley/03.04" class="sectionId" aria-label="定位到第 03.04 节">03.04</a>下次值得沿用的做法</h2>
 <ul>
 <li>用户决定这次最在意的体验和时间，AI 把要求转成能复看的位置和动作。改动前留一份原样，改后回到同一机位比较。</li>
 <li>图和短片便于回忆，源工程解释当时怎么做。两者一起留，才有机会在下一次委托中判断还能复用什么。</li>
 <li>这是两个能探索的原型。步行范围到护栏，湖心是远景机位。这些实验没有验证完整游戏的长期乐趣，也不足以断定 3D 一定更省时间。</li>
 </ul>
 <p><a href="projects/3d/outputs/Cloudfall/导览.html">《雾汀》交互导览</a> · <a href="#history">原始复盘</a> · <a href="#tests">制作和验收记录</a> · <a href="#projects">工程入口</a></p>
-</template>
-<template data-page="origin" data-title="为什么给自己建这本笔记" data-file="journal/2026-12-notebook.md"><h1>为什么给自己建这本笔记</h1>
+<div class="next"><a href="#book">← 章节目录</a><a href="#team">下一章　让 AI 继续做，怎样知道方向没偏 →</a></div></template>
+<template data-page="team" data-title="当我说“你继续”，AI 应该接着做什么" data-file="journal/2026-12-collaboration.md"><div class="trail"><a href="#book">共同经历</a>　/　第 04 章</div><h1>当我说“你继续”，AI 应该接着做什么</h1>
+<p>2026 年 12 月 18–19 日 · 从让 AI 多做一点，到看它有没有做对</p>
+<h2 data-section="04.01"><a href="#team/04.01" class="sectionId" aria-label="定位到第 04.01 节">04.01</a>我自己去看，工作还要继续</h2>
+<p>用户想亲自上 Civitai 看模型，既要链接，也想知道怎样用筛选条件找到场景。AI 容易把“我自己看一下”听成一次交接。用户随即补充，自己参与，不等于取消了已经交出去的工作。</p>
+<p>这件事后来写进了<a href="#profile">协作习惯</a>。当时还有另一句同样重要的话。用户说要暂停，避免占用显卡。之后委托的是无声查资料、做计划。即使都是在为同一间酒馆想办法，研究流程也不包含接着跑训练。</p>
+<h2 data-section="04.02"><a href="#team/04.02" class="sectionId" aria-label="定位到第 04.02 节">04.02</a>从四个角色收回到两个</h2>
+<p>开始时想知道每周额度足够开几个 Agent，曾经设想跑一小时作样本。后来用户明确取消了额度测试。原本考虑一位负责人加三位助手，接着把分工收成“生成”和“审核”。生成一组的同时，审核上一组，想好下一轮要改什么。</p>
+<p>分工有一个可以留下的细节。审核者要拿到本轮的目标、图片编号、参数以及上一轮的结论。如果只说“不够好，再来”，生成者仍然不知道该改机位、亮度还是模型。</p>
+<p>当时没有同一任务单人和多人之间的受控计时，也没有质量与费用的配套记录。不能据此估计套餐能开几个 Agent，更不能把两人或四人写成未来任务的默认配置。</p>
+<h2 data-section="04.03"><a href="#team/04.03" class="sectionId" aria-label="定位到第 04.03 节">04.03</a>连续学习时走过的弯路</h2>
+<blockquote>
+<p>等等你在搞啥AI动画？我说的是像素美术，贴合我的酒馆项目呀</p>
+</blockquote>
+<p>用户希望 AI 去 B 站、YouTube 看实际做美术的人怎么做，也特别交代别让耳机里响起视频。研究曾拐向动画，用户及时把问题拉回到静态大厅。那一刻，继续找更多视频未必有用。倒是原来那些图，已经能回答几个更小的问题。</p>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>把问题问具体</th>
+<th>在旧样本中查到什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>真的训练过冷色窗光吗</td>
+<td>室内图注集中在镜头和暖灯，冷色窗光没有单独标明</td>
+</tr>
+<tr>
+<td>桌子没变，能算营业状态没变吗</td>
+<td>横向比较重绘结果，后柜台顾客的数量和位置会改变</td>
+</tr>
+<tr>
+<td>明明用了相同种子，能否做日夜切换</td>
+<td>两组都换了空间布置，不能直接当成同一个房间</td>
+</tr>
+</tbody></table></div>
+<p>这些核对可以在<a href="projects/pixel-lab/Research.md.txt">当时的研究记录</a>里查到。52 个编号对应不同研究问题，里面也有反例、修正和未运行的方案。不能按编号推算视频观看数、训练次数或工时。</p>
+<p>后来用户还带来一条<a href="https://www.bilibili.com/video/BV1wgCkzUEmL/">B 站创作者的分享</a>。讨论涉及先用 AI 做图，再用像素工具整理，及 3D 资产参与画面制作的可能。我们把静态道具这条路线拆成了<a href="#pixel-assets">一个木桶能否用进游戏的试验</a>，留待有实际需求时验证。</p>
+<h2 data-section="04.04"><a href="#team/04.04" class="sectionId" aria-label="定位到第 04.04 节">04.04</a>怎样知道一次自主交付做到了</h2>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>远看</th>
+<th>走近</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/3d/outputs/Entry.png" alt="第一人称酒馆入口处能看到的空间"></td>
+<td><img loading="eager" decoding="async" src="projects/3d/outputs/Hearth.png" alt="走到壁炉旁的实际镜头"></td>
+</tr>
+</tbody></table></div>
+<p>第一人称酒馆里，截图能证明画面被画出来，是否真的走得过去要另测。到了《雾汀》，用户分轮给出时间，先要能探索，再关心人物、面部和风景。每次交付都需要回到对应的观看距离。玩家视角和远处的宣传镜头也得分开。</p>
+<p>这后来影响了笔记的做法。一个助手说“都保存了”，我怎么知道能找得到？可以让它从另一个目录只查一个问题，看它到底读了哪些文件。也可以把备份换个地方打开，确认页里的图片没偷偷指向旧工程。这样的验收，比报告写入多少字更有用。</p>
+<p><a href="#research-and-verify">自主研究</a> · <a href="#deliver-in-stages">分阶段交付</a> · <a href="#valley/03.02">第一人称酒馆的失败测试</a> · <a href="#book">回到共同经历</a></p>
+<div class="next"><a href="#book">← 章节目录</a><a href="#origin">下一章　给下一次合作留一本能翻的书 →</a></div></template>
+<template data-page="origin" data-title="为什么给自己建这本笔记" data-file="journal/2026-12-notebook.md"><div class="trail"><a href="#book">共同经历</a>　/　第 05 章</div><h1>为什么给自己建这本笔记</h1>
 <p>2026 年 12 月 19 日 · 本地 Git 仓库</p>
+<h2 data-section="05.01"><a href="#origin/05.01" class="sectionId" aria-label="定位到第 05.01 节">05.01</a>聊天找不到以后</h2>
 <blockquote>
 <p>以后我想回头看的时候，我就这些东西就被保存下来了。</p>
 </blockquote>
 <p>一次聊天消失之后，部分工作还能从磁盘上的工程、截图和提交记录找回来。可是只看成品，已经很难想起当时为什么从一张像素风景图转去检查桌椅之间的路，也看不见人是怎样一次次修正 AI 的理解的。</p>
+<h2 data-section="05.02"><a href="#origin/05.02" class="sectionId" aria-label="定位到第 05.02 节">05.02</a>三样东西要一起留下</h2>
 <p>用户希望长期使用 AI 做开发和其他事情。最初想过用 GitHub，随后决定先在本机试用。经过讨论，笔记保留三个大方向。</p>
 <div class="tableWrap"><table>
 <thead>
@@ -333,32 +603,44 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 </tbody></table></div>
 <p>有些记录会变化。今天确认的习惯放在当前档案里，以后改口就更新。曾经尝试过什么、在哪里犯过错，留在那一篇经历中。没有确凿证据的想法不升级成长期要求。</p>
 <p>将来可以直接说「我们以前有没有遇到过这个」「把我刚才那条纠正记下来」「把这次的小项目也收进去」。每次使用时，AI 按本次任务查相关内容。这个仓库没有把本地记录拿去训练模型，也不会自行在后台抓取聊天。</p>
-<h2>后来，我希望 AI 可以有两种读法</h2>
+<h2 data-section="05.03"><a href="#origin/05.03" class="sectionId" aria-label="定位到第 05.03 节">05.03</a>后来，我希望 AI 可以有两种读法</h2>
 <blockquote>
 <p>给 AI 的部分要尽可能地简洁，让它知道必要的信息就可以了。</p>
 </blockquote>
 <p>一开始，人的首页和较长的个人档案也充当了 AI 的入口。用户喜欢能回看过去的 HTML，又指出这些记录会越积越多。接着他补充，速读和详细经过两种都要有。</p>
 <p>于是我们把入口拆开。例如新项目需要验证移动，AI 只取「要测能前进，也要测能停下」这条经验。等我想起「当时在酒馆里是怎么发现问题的」，才去看<a href="#valley">具体的故障实验</a>。归档的正文、图片和项目都保留着。</p>
-<p><a href="#home">返回首页</a></p>
-</template>
+<h2 data-section="05.04"><a href="#origin/05.04" class="sectionId" aria-label="定位到第 05.04 节">05.04</a>像翻一本书那样找过去</h2>
+<blockquote>
+<p>就像一本书，它有不同的章节，对吧？然后它有一个总的 summary。</p>
+</blockquote>
+<p>想象下一个项目又碰到了像素美术。新助手先看很短的协作习惯。只有我说“翻翻过去的经验”，才查<a href="#book">共同经历目录</a>里与像素有关的几节。想知道为什么拿实机做比较，就读选图后的转向。想知道模型怎么跑过，就打开那次试验的参数。两次查阅都用不着把整座观测站的制作记录塞进来。</p>
+<p>技能也要能从大到小地找。我可以先让 AI 自主研究一个问题，中途用选样方法和我对齐审美，最后用某个领域的工具验收。一个创作者分享的办法也值得留，但要能看出我们有没有自己做过。于是有了<a href="#skills">分层的技能目录</a>。</p>
+<h2 data-section="05.05"><a href="#origin/05.05" class="sectionId" aria-label="定位到第 05.05 节">05.05</a>一份能够带走的副本</h2>
+<p>一开始，本机能从原项目打开不少东西。换到另一台电脑，原目录的路径就未必存在了。这一版把两份 3D 工程、早期五份原型、试画以及生成参数收进<a href="#projects">工程档案</a>。归档文件带校验清单，阅读页使用相对路径。旧版有单独的本地提交可回退。</p>
+<p>六个自训权重另存一包，可以只带笔记走。社区选片只留三张首选预览。第三方底模、运行环境、整套图库和私人聊天不随笔记搬走。原始日志里的“下一步”只代表写下它的当时。把经历放进档案不会恢复那些任务。</p>
+<p><a href="#profile">查看我的习惯</a> · <a href="#book">回到章节目录</a> · <a href="#home">返回首页</a></p>
+<div class="next"><a href="#book">← 章节目录</a><a href="#skills">下一步　看工作方法 →</a></div></template>
 <template data-page="skills" data-title="给 AI 复用的工作方法" data-file="skills/README.md"><h1>给 AI 复用的工作方法</h1>
-<p><strong>Codex 有专门的 Skill 格式。</strong> 一份工作流用一个文件夹保存，入口叫 <code>SKILL.md</code>。开头的 <code>name</code> 和 <code>description</code> 帮助识别任务，正文写步骤、判断标准和边界。需要精确重复的事情可以交给 <code>scripts/</code> 里的程序，长资料放入 <code>references/</code>，成品所需的模板放入 <code>assets/</code>。</p>
-<p><a href="https://learn.chatgpt.com/docs/build-skills">OpenAI 的技能说明</a> · <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex 协作规则说明</a></p>
-<h2>01　游戏自主开发</h2>
-<p><code>$game-dev-loop</code> · 原技能在本机使用，本仓库另存了同一版本的四个文件。</p>
-<p>用于用户已经委托的场景、原型或多步功能开发。先定义可以实际验证的结果，保存原版，做候选、测试和复查。若改动有问题，可以找回有证据的版本。单纯谈创意不启动开发。</p>
-<p><strong>当时怎样用过它</strong>　把第一人称酒馆的步速设为零后，“不穿墙”仍成立，但“走到目标”失败了。这个失败样本验证了验收条件。《雾汀》则保留了从不同机位检查同一套场景的做法。</p>
-<p><a href="#game">技能原文</a> · <a href="#workflow">使用方法</a> · <a href="skills/game-dev-loop/scripts/flow.mjs">工作脚本</a> · <a href="projects/3d/outputs/DevLoop/game-dev-loop.zip">原版压缩包</a></p>
-<p>这份副本用于追溯当时的方法。原始运行记录和对象存储仍在独立的游戏知识库。技能备份没有把整台电脑的历史和环境一起打包。</p>
-<h2>02　私人协作笔记</h2>
-<p><code>$ai-notebook</code> · 本仓库内的技能，放在 <code>.agents/skills/ai-notebook/</code>。</p>
-<p>适合回看共同经历、整理复盘、归档小项目和检查副本。用户只问过去发生了什么时，只读取相关记录。需要写入时，先分清当时发生的事、用户亲口确认的长期偏好和能重复执行的方法。</p>
-<p>可以直接说「用我们上次的经历说明为什么要验证失败样本」或「给刚做完的工具留一份以后能打开的档案」。</p>
-<p><a href="#archive">技能原文</a> · <a href=".agents/skills/ai-notebook/scripts/check_archive.py">只读校验工具</a></p>
-<h2>哪些东西还不用做成技能</h2>
-<p><a href="#compare">从样本中理解需求</a>已经对一次视觉任务有帮助。是否适用于别的工作仍需实际比较，先留成方法笔记。新工具、临时权限、审美猜测与个人感受分别处理。</p>
-<p>可用的技能需要放在助手实际会读取的位置。换设备时，保留本仓库的目录结构和全局入口。仅复制一个存档到硬盘，不保证所有助手都会自动调用它。</p>
-<p><a href="#home">返回首页</a></p>
+<p>先看要解决什么问题，再挑一份合适的工作流。点击名称看做法，点节号看它从哪件事来。</p>
+<h2>通用 · 怎样研究和交付</h2>
+<p><strong><a href="#research-and-verify">自主研究与实证</a></strong>　实验中 · <code>$research-and-verify</code></p>
+<p>先定义需要做的决定，查证与反例并行。研究中纠偏的经验已记录，新技能尚缺跨任务复测。 <a href="#team/04.03">回看 04.03</a></p>
+<p><strong><a href="#deliver-in-stages">分阶段自主交付</a></strong>　实验中 · <code>$deliver-in-stages</code></p>
+<p>保留基线，先跑通关键路径，再用反例验证。从原型和笔记维护中提炼，尚未验证任意领域都适用。 <a href="#team/04.04">回看 04.04</a></p>
+<h2>领域 · 在什么任务里用</h2>
+<p><strong><a href="#game">游戏自主开发</a></strong>　已验证 · <code>$game-dev-loop</code></p>
+<p>用实际操作路径比较候选版本，保留恢复点。验证过场景与步行检查，未验证完整游戏的长期可玩性。 <a href="#valley/03.02">回看 03.02</a></p>
+<p><strong><a href="#archive">私人协作笔记</a></strong>　已验证 · <code>$ai-notebook</code></p>
+<p>分开速记和经历，核对归档原件与阅读入口。本地副本、检索和链接有检查，其他设备的环境需另备。 <a href="#origin/05.05">回看 05.05</a></p>
+<h2>具体 · 怎样完成一步</h2>
+<p><strong><a href="#compare-visual-samples">视觉样本对照</a></strong>　实验中 · <code>$compare-visual-samples</code></p>
+<p>分开镜头、氛围和用途，在实际尺寸复核选择。酒馆案例帮助澄清需求，未做跨项目复测。 <a href="#pixel/01.04">回看 01.04</a></p>
+<p><strong><a href="#pixel-assets">AI 草图到像素素材</a></strong>　研究中 · 方法笔记</p>
+<p>先在一个道具上验证缩放、修边、落地点和耗时。仅有案例与试验设计，未跑通完整流程。 <a href="#team/04.03">回看 04.03</a></p>
+<h2>读懂这里的标记</h2>
+<p>研究中只留方案。实验中已有做法，还需复测。已验证只对写明的范围有效。多次独立使用、结果可靠后再标稳定。失效的方法标已淘汰并退出使用入口。</p>
+<p>库内技能放在 .agents/skills 里，每个入口叫 SKILL.md。其他项目可按需读取。游戏技能只有<a href="#game">存档</a>，本机另有正在使用的版本。复制笔记不会自动安装技能。</p>
+<p><a href="#workflow">游戏流程</a> · <a href="skills/game-dev-loop/scripts/flow.mjs">工作脚本</a> · <a href="projects/3d/outputs/DevLoop/game-dev-loop.zip">原始技能包</a> · <a href="#compare">选样方法</a> · <a href="#verify">验收方法</a> · <a href="#book">章节目录</a></p>
 </template>
 <template data-page="compare" data-title="把抽象的需求变成能比较的样本" data-file="methods/compare-examples.md"><h1>把抽象的需求变成能比较的样本</h1>
 <p><strong>用在什么时候</strong>　用户知道自己看了会不会喜欢，却不容易先用几个标签定义偏好。尤其是几轮结果都很完整，仍然不能帮助用户做选择的时候。</p>
@@ -398,6 +680,9 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 <h2>附录　从像素酒馆走来</h2>
 <p><a href="projects/early/Unity-sources.zip">五个早期工程的源码包</a>包括 PixelProbe、Ember、Ember2、Hearth 和 Lantern 的核心 Unity 目录、可用说明与生成记录。它保存的是归档当时的文件状态，不含原仓库的全部 Git 历史。解压后把想看的子目录作为单独 Unity 项目打开。</p>
 <p><a href="projects/early/Ember.png">Ember</a> · <a href="projects/early/Ember2.png">Ember2</a> · <a href="projects/early/Hearth.png">晴溪镇</a> · <a href="projects/early/hall.png">暮灯酒馆</a> · <a href="projects/early/night.png">夜景</a> · <a href="projects/early/town.png">小镇</a> · <a href="projects/early/LanternInn-Windows.zip">暮灯酒馆 Windows 试玩包</a></p>
+<h2>附录　像素试画和早期设计</h2>
+<p><a href="#plates">58 张原图与参数</a> · <a href="#design">早期设计</a> · <a href="projects/early/Progress.md.txt">进度原稿</a> · <a href="projects/early/Review.md.txt">收尾复盘</a> · <a href="projects/early/Lantern.md.txt">暮灯酒馆说明</a></p>
+<p>试画册收录 18 张底模对照、20 张训练样本、4 张雪景、2 张人物、2 张重绘输入和 12 张重绘结果。四份游戏生成记录另有单独入口。自训权重独立备份，第三方模型不在里面。原始记录按当时的目录书写，纯文本里的相对路径只作出处。</p>
 <h2>保留了什么</h2>
 <ul>
 <li>保留源资产、程序、Unity 的 Assets、Packages 与 ProjectSettings，包括资源 .meta 文件。保留两款独立程序运行所需的文件和原有展示材料。排除了 Library、Logs、UserSettings、安装器和工具缓存。首次打开工程可能需要本机包缓存或联网获取依赖。</li>
@@ -406,7 +691,431 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 </ul>
 <p><a href="#valley">我们怎么做出这两个场景的</a> · <a href="#home">返回首页</a></p>
 </template>
-<template data-page="game" data-title="游戏自主开发" data-file="skills/game-dev-loop/SKILL.md"><h1>游戏自主开发</h1>
+<template data-page="plates" data-title="像素试画册 · 58 张原图与参数" data-file="projects/pixel-lab.md"><h1>像素试画册 · 58 张原图与参数</h1>
+<p>2026 年 12 月 18 日 · 这些图是当时的生成结果。想知道为什么做这些对照，先读<a href="#lab">那扇门，怎么到了夜里就成了壁炉</a>。</p>
+<p>每张图下面都能打开同名 JSON。先看画面，再查底模、权重、种子、提示词和尺寸。记录的字段随实验变化。在浏览器里点击图片可放大，按 Esc 返回。</p>
+<h2>进入暮灯酒馆的四条记录</h2>
+<p>四条均为 Dreamshaper PixelArt v1.0，版本号 142421。下面的图册包含选片前的对照，不能仅凭编号断言某张对照图就是最终贴图。</p>
+<p><a href="projects/pixel-lab/ArtRecords/Back.json">Back · 后墙</a>　<a href="projects/pixel-lab/ArtRecords/Bar.json">Bar · 室内</a>　<a href="projects/pixel-lab/ArtRecords/Market.json">Market · 集市</a>　<a href="projects/pixel-lab/ArtRecords/River.json">River · 河畔</a>　<a href="projects/early/hall.png">最终实机</a></p>
+<h2>三个底模的六道题</h2>
+<p>三列依次是 All in one Pixel Model、Dreamshaper PixelArt、Fantasy World。按场景和种子横向比较。第一列多用了模型触发词，别把差别全部算在权重上。<a href="projects/pixel-lab/work/ckrun.py">当时的比较脚本</a></p>
+<h3>大厅 · 814</h3>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>All in one</th>
+<th>Dreamshaper</th>
+<th>Fantasy World</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/34-0.png" alt="All in one，34-0"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/129879-0.png" alt="Dreamshaper，129879-0"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/11031-0.png" alt="Fantasy World，11031-0"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/34-0.json">34-0 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/129879-0.json">129879-0 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/11031-0.json">11031-0 · 参数</a></td>
+</tr>
+</tbody></table></div>
+<h3>大厅 · 4411</h3>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>All in one</th>
+<th>Dreamshaper</th>
+<th>Fantasy World</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/34-1.png" alt="All in one，34-1"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/129879-1.png" alt="Dreamshaper，129879-1"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/11031-1.png" alt="Fantasy World，11031-1"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/34-1.json">34-1 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/129879-1.json">129879-1 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/11031-1.json">11031-1 · 参数</a></td>
+</tr>
+</tbody></table></div>
+<h3>小镇 · 814</h3>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>All in one</th>
+<th>Dreamshaper</th>
+<th>Fantasy World</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/34-2.png" alt="All in one，34-2"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/129879-2.png" alt="Dreamshaper，129879-2"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/11031-2.png" alt="Fantasy World，11031-2"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/34-2.json">34-2 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/129879-2.json">129879-2 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/11031-2.json">11031-2 · 参数</a></td>
+</tr>
+</tbody></table></div>
+<h3>小镇 · 4411</h3>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>All in one</th>
+<th>Dreamshaper</th>
+<th>Fantasy World</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/34-3.png" alt="All in one，34-3"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/129879-3.png" alt="Dreamshaper，129879-3"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/11031-3.png" alt="Fantasy World，11031-3"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/34-3.json">34-3 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/129879-3.json">129879-3 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/11031-3.json">11031-3 · 参数</a></td>
+</tr>
+</tbody></table></div>
+<h3>街道 · 814</h3>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>All in one</th>
+<th>Dreamshaper</th>
+<th>Fantasy World</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/34-4.png" alt="All in one，34-4"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/129879-4.png" alt="Dreamshaper，129879-4"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/11031-4.png" alt="Fantasy World，11031-4"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/34-4.json">34-4 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/129879-4.json">129879-4 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/11031-4.json">11031-4 · 参数</a></td>
+</tr>
+</tbody></table></div>
+<h3>房间 · 2092</h3>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>All in one</th>
+<th>Dreamshaper</th>
+<th>Fantasy World</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/34-5.png" alt="All in one，34-5"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/129879-5.png" alt="Dreamshaper，129879-5"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/CheckpointTrial/11031-5.png" alt="Fantasy World，11031-5"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/34-5.json">34-5 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/129879-5.json">129879-5 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/CheckpointTrial/11031-5.json">11031-5 · 参数</a></td>
+</tr>
+</tbody></table></div>
+<h2>四次看同一个雪景</h2>
+<p>种子 216，按未加载、40 步、80 步和 120 步对读。比较木道、门窗和远山。训练步数增加，画面并不一定更合适。</p>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>未加权重或第 80 步</th>
+<th>第 40 步或 120 步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/trial0-0.png" alt="未加权重或第 80 步，trial0-0"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/trial0-40.png" alt="第 40 步或 120 步，trial0-40"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/trial0-0.json">trial0-0 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/trial0-40.json">trial0-40 · 参数</a></td>
+</tr>
+<tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/trial0-80.png" alt="未加权重或第 80 步，trial0-80"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/trial0-120.png" alt="第 40 步或 120 步，trial0-120"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/trial0-80.json">trial0-80 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/trial0-120.json">trial0-120 · 参数</a></td>
+</tr>
+</tbody></table></div>
+<h2>两张底图，十二次重绘</h2>
+<p>原图各一张。对照的六张都从相应的原图重新开始。看前桌、后柜台与人群，最后才看整体亮度。<a href="projects/pixel-lab/work/structure_test.py">图生图实验脚本</a></p>
+<h3>参照图 play0-9</h3>
+<p><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/play0-9.png" alt="play0-9，原始输入"></p>
+<p><a href="projects/pixel-lab/outputs/tavern/play0-9.json">原图参数</a> · 上排重绘强度 0.35，下排 0.55。每列使用一套权重配置。</p>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>仅底模</th>
+<th>加 rw</th>
+<th>rw 与 shift80</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-play0-9-35-base.png" alt="仅底模，lock-play0-9-35-base"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-play0-9-35-rw.png" alt="加 rw，lock-play0-9-35-rw"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-play0-9-35-mix.png" alt="rw 与 shift80，lock-play0-9-35-mix"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/lock-play0-9-35-base.json">lock-play0-9-35-base · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/lock-play0-9-35-rw.json">lock-play0-9-35-rw · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/lock-play0-9-35-mix.json">lock-play0-9-35-mix · 参数</a></td>
+</tr>
+<tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-play0-9-55-base.png" alt="仅底模，lock-play0-9-55-base"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-play0-9-55-rw.png" alt="加 rw，lock-play0-9-55-rw"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-play0-9-55-mix.png" alt="rw 与 shift80，lock-play0-9-55-mix"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/lock-play0-9-55-base.json">lock-play0-9-55-base · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/lock-play0-9-55-rw.json">lock-play0-9-55-rw · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/lock-play0-9-55-mix.json">lock-play0-9-55-mix · 参数</a></td>
+</tr>
+</tbody></table></div>
+<h3>参照图 floor3-2</h3>
+<p><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/floor3-2.png" alt="floor3-2，原始输入"></p>
+<p><a href="projects/pixel-lab/outputs/tavern/floor3-2.json">原图参数</a> · 上排重绘强度 0.35，下排 0.55。每列使用一套权重配置。</p>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>仅底模</th>
+<th>加 rw</th>
+<th>rw 与 shift80</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-floor3-2-35-base.png" alt="仅底模，lock-floor3-2-35-base"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-floor3-2-35-rw.png" alt="加 rw，lock-floor3-2-35-rw"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-floor3-2-35-mix.png" alt="rw 与 shift80，lock-floor3-2-35-mix"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/lock-floor3-2-35-base.json">lock-floor3-2-35-base · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/lock-floor3-2-35-rw.json">lock-floor3-2-35-rw · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/lock-floor3-2-35-mix.json">lock-floor3-2-35-mix · 参数</a></td>
+</tr>
+<tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-floor3-2-55-base.png" alt="仅底模，lock-floor3-2-55-base"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-floor3-2-55-rw.png" alt="加 rw，lock-floor3-2-55-rw"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/lock-floor3-2-55-mix.png" alt="rw 与 shift80，lock-floor3-2-55-mix"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/lock-floor3-2-55-base.json">lock-floor3-2-55-base · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/lock-floor3-2-55-rw.json">lock-floor3-2-55-rw · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/lock-floor3-2-55-mix.json">lock-floor3-2-55-mix · 参数</a></td>
+</tr>
+</tbody></table></div>
+<h2>两个独立人物</h2>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>红发店员</th>
+<th>白胡子铁匠</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/crew0-0.png" alt="红发店员，crew0-0"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/crew1-0.png" alt="白胡子铁匠，crew1-0"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/crew0-0.json">crew0-0 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/crew1-0.json">crew1-0 · 参数</a></td>
+</tr>
+</tbody></table></div>
+<h2>当时拿来训练的二十张</h2>
+<p>下列样本由本地模型生成。原始图注见<a href="projects/pixel-lab/work/trainset.json">外景清单</a>与<a href="projects/pixel-lab/work/service.json">室内清单</a>。训练方式可对照<a href="projects/pixel-lab/work/train_inn.py">外景脚本</a>和<a href="projects/pixel-lab/work/train_shift.py">室内脚本</a>。</p>
+<h3>外景组</h3>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>外景样本 A</th>
+<th>外景样本 B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/A-river-retro.png" alt="外景样本 A，A-river-retro"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/A-river-rw.png" alt="外景样本 B，A-river-rw"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/A-river-retro.json">A-river-retro · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/A-river-rw.json">A-river-rw · 参数</a></td>
+</tr>
+<tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/B0-lamp.png" alt="外景样本 A，B0-lamp"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/B0-retro.png" alt="外景样本 B，B0-retro"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/B0-lamp.json">B0-lamp · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/B0-retro.json">B0-retro · 参数</a></td>
+</tr>
+<tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/B1-lamp.png" alt="外景样本 A，B1-lamp"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/B1-retro.png" alt="外景样本 B，B1-retro"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/B1-lamp.json">B1-lamp · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/B1-retro.json">B1-retro · 参数</a></td>
+</tr>
+<tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/B1-rw.png" alt="外景样本 A，B1-rw"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/B1-xe.png" alt="外景样本 B，B1-xe"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/B1-rw.json">B1-rw · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/B1-xe.json">B1-xe · 参数</a></td>
+</tr>
+</tbody></table></div>
+<h3>室内组</h3>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>室内样本 A</th>
+<th>室内样本 B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/hall0-02.png" alt="室内样本 A，hall0-02"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/hall1-02.png" alt="室内样本 B，hall1-02"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/hall0-02.json">hall0-02 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/hall1-02.json">hall1-02 · 参数</a></td>
+</tr>
+<tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/hall0-20.png" alt="室内样本 A，hall0-20"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/hall1-20.png" alt="室内样本 B，hall1-20"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/hall0-20.json">hall0-20 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/hall1-20.json">hall1-20 · 参数</a></td>
+</tr>
+<tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/hall0-22.png" alt="室内样本 A，hall0-22"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/hall1-00.png" alt="室内样本 B，hall1-00"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/hall0-22.json">hall0-22 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/hall1-00.json">hall1-00 · 参数</a></td>
+</tr>
+<tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/hall1-30.png" alt="室内样本 A，hall1-30"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/hall1-31.png" alt="室内样本 B，hall1-31"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/hall1-30.json">hall1-30 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/hall1-31.json">hall1-31 · 参数</a></td>
+</tr>
+<tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/hall2-00.png" alt="室内样本 A，hall2-00"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/hall2-10.png" alt="室内样本 B，hall2-10"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/hall2-00.json">hall2-00 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/hall2-10.json">hall2-10 · 参数</a></td>
+</tr>
+<tr>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/room0-0.png" alt="室内样本 A，room0-0"></td>
+<td><img loading="eager" decoding="async" src="projects/pixel-lab/outputs/tavern/room0-3.png" alt="室内样本 B，room0-3"></td>
+</tr>
+<tr>
+<td><a href="projects/pixel-lab/outputs/tavern/room0-0.json">room0-0 · 参数</a></td>
+<td><a href="projects/pixel-lab/outputs/tavern/room0-3.json">room0-3 · 参数</a></td>
+</tr>
+</tbody></table></div>
+<h2>怎样查到原始依据</h2>
+<ul>
+<li><a href="projects/pixel-lab/Research.md.txt">52 节原研究记录</a>保留当时的思考、待验证想法和旧路径。以纯文本存放，原文引用的部分临时图、视频和工具只在制作环境中。第 33–35 节比较后柜台，第 51–52 节回看昼夜样本。</li>
+<li>本地笔记旁的 AI-Notebook-Archives 另存 PixelLab-LoRA_2026-12-18.zip，含 amber 与 shift 各三份自训权重，分别为 40、80、120 步。<a href="projects/pixel-lab/LoRA-SHA256SUMS">六份权重校验值</a>可与包内文件核对。单独带走笔记时，仍可离线看图和参数。</li>
+<li>本页保存实验依据。第三方底模、其他 LoRA、模型缓存、训练环境和完整的社区选片图库未打包。脚本是原始版本，可能依赖旧电脑目录或额外组件。只读回看无需运行它们。</li>
+</ul>
+<p><a href="#projects">回到工程档案</a> · <a href="#book">返回章节目录</a></p>
+</template>
+<template data-page="design" data-title="酒馆 × 冒险｜设计记录" data-file="projects/early/Design.md"><h1>酒馆 × 冒险｜设计记录</h1>
+<p>2026-12-16 · 来源为《Codex_游戏项目交接文档》v0.1 第 1–6 节及本次用户指示。以下标题为工作称呼，正式名称待定。</p>
+<h2>已确认的体验方向</h2>
+<p><strong>酒馆是玩家愿意停下来看的地方。</strong> 顾客走进来、入座、点餐，厨房做菜，员工送餐，顾客付款离开。玩家能看懂这些行动之间的关系。放着看也有秩序和趣味。</p>
+<p>2026-12-17 重启讨论。用户重新开放美术风格及 2D、2.5D、3D 的选择。原先的 2D 像素方向保留为候选。用户倾向先讨论酒馆经营，经营深度和材料获取复杂度待定。</p>
+<p><strong>玩家想参与时有事可做。</strong> 保留等待、赚钱、解锁配方和低频操作的节奏。主动参与的乐趣来自培养团队、挑战关卡、获取食材，以及把冒险成果带回经营。具体挑战方式仍开放。</p>
+<p><strong>两边的成长彼此推动。</strong> 酒馆发展支持队伍培养，队伍打怪获得世界中特有的食材，食材带来菜品与经营进展，再支持下一次冒险。已确认的是回馈关系，金币、消耗比例与解锁规则待定。</p>
+<p>灵感来自《湖畔酒馆》的自主营业与低频交互，以及《潜水员戴夫》的采集与餐厅联动。两款参考作品的其他机制不自动进入本作范围。</p>
+<h2>酒馆与远征的关联｜2026-12-17</h2>
+<p>用户明确两类食材和三条获取途径。可稳定供应的食材来自已彻底清除的地区，玩家可在那里建站，由商队持续向酒馆运送。部分通用食材可在镇上随时购买，满足即时营业需求。稀有食材来自无法建站的地区，需要远征队持续战斗、收集、探索。冒险者和商队在酒馆与各地区间往返均耗时。此前仅靠金币采购的设定限于 Ember2。</p>
+<p><strong>已确认的时间与远征规则</strong>：世界按游戏日推进，远征队可以跨天赶路，每天显示在途位置或抵达情况。战斗事件可选择进入观看，当天未观看则提供报告。危险地区重复探索可开启自动循环远征，也可以随时下达召回指令。据点自动生产运输，可升级生产效率、仓储容量和商队运输速度。</p>
+<p>已确认：玩家可以休业并进入次日，远征与酒馆互相支持，双方均可独立开展。休业日远征和运输仍按日推进。固定开销、跳日限制均未确认。</p>
+<p>待定：由什么动作推进一天、当日战斗何时结算、报告何时显示、召回生效与返程规则、每日生产及运输顺序、站点名称、清区条件、缺货与镇内采购规则。第三版 Demo 范围仍在讨论。</p>
+<h2>历史扩展方向｜2026-12-16</h2>
+<p>用户提出扩大酒馆、允许添置餐桌、自动战斗、怪物逐渐变强。现阶段战斗只给金币，食材用金币购买，暂时搁置怪物材料与凝胶掉落。该阶段优先采用金币采购，长期是否恢复怪物食材仍开放。用户确认本轮全自动采购，授权扩展独立 Demo。</p>
+<p>Ember2 实验值：两桌起步，依次支付 40、80、120、160 金币添桌，后两桌开放侧厅。开工自动扣 3，结账收 10。每五关精英，失败回刷上关，强化后再推进。金币不足时订单等待战斗或其他顾客回款。数值与回退方式仍是原型选择。</p>
+<p>观察重点：买桌后能否看见更多顾客得到服务？厨房能否跟上？扩建和强化是否各有值得优先投入的时刻？金币与库存同时见底时能否恢复？</p>
+<h2>范围约束｜2026-12-17</h2>
+<p>用户计划开发周期为三周，希望先设计具体内容，担心玩法依赖大量内容填充。每天投入、设计期是否计入、三周交付目标和预期游玩时长待确认。优先讨论玩家反复操作的理由及内容成本。短篇通关、长期放置和具体机制均未定案。</p>
+<h2>小镇与玩家化身｜2026-12-17</h2>
+<p>用户选择 2.5D 像素风，结合立体场景与动态光影，镜头跟随玩家，镇区约三至五屏。小镇朴素开放，无城墙。建筑与世界观风格仍在比较。</p>
+<p>视觉偏好：用户欣赏《歧路旅人》的精致感，希望整体更明亮、柔和。参考方向为精细像素、立体空间与柔和光照，具体色板和建筑造型待比较。</p>
+<p>用户选定 A：基础经营与远征可独立进行，高级内容需要双方进展，以保留探索与解锁动力。具体门槛待设计。酒馆经营细节由 Codex 先拟方案。</p>
+<p>下一版 Demo 需要一座完整、可自由步行的小镇，明确包含集市、教堂、酒馆、铁匠铺、冒险者公会。现阶段优先验证远征与酒馆。长期目标为可自由互动的社区，人物关系、人物剧情、世界事件为未来考虑项。建筑室内、交互深度和 NPC 规模待定。</p>
+<p>用户确认冒险者在酒馆中生活，计划让玩家操控自己的化身在小镇自由行走。镇内有玩家经营的酒馆、冒险者公会、铁匠铺和商店。玩家在镇上移动与远征队自动行动并存。原先的双界面设想需要结合小镇重新讨论。建筑能否进入、各自功能、玩家是否建设全镇、观战入口、时间规则和三周内实现范围均待定。</p>
+<h2>优先讨论的问题</h2>
+<p><strong>已确认｜轻松的远征体验</strong>：玩家有自己愿意做的事，可以按自己的节奏参与。玩家组织队伍、购买装备、选择远征，队伍自动前往并战斗。玩家可以观看，也可以离开战斗画面做其他事，战斗照常推进。保留出发前的准备乐趣，避免要求精细配队。此方向取代持续自动爬关作为当前讨论基线。装备采购频率、组队细节、回程表现、结算与营业时间关系仍待定。</p>
+<p>早先的动作操作和深度阵容策略不再优先。下面的历史候选以最新确认的轻量远征方向为准。</p>
+<p>2026-12-17 用户希望避免让玩家在经营和闯关之间做时间管理。候选方案为酒馆、冒险两个界面，玩家主动开张，营业固定时长后自动打烊，可用白天转入夜晚表现。尚待决定营业中能否出发、切换后营业如何推进、打烊时已有订单如何收尾，以及非营业期能否自由冒险。此前 Demo 的同屏持续运行仅作对照。</p>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>已提过的候选或分歧</th>
+<th>判断时看什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一次冒险里，玩家在哪一刻做决定？</td>
+<td>即时动作、回合指令、自动战斗配策略、随机路线探索。路线也可与多种战斗方式组合</td>
+<td>两次出发能否因玩家选择产生不同结果？失败时玩家知道下次能改什么吗？</td>
+</tr>
+<tr>
+<td>为什么培养一支团队？</td>
+<td>队伍人数、角色差异、培养对象与培养方式均开放</td>
+<td>换人、成长或配合能否带来新的解决办法？</td>
+</tr>
+<tr>
+<td>冒险时酒馆怎样运转？</td>
+<td>是否同时推进、是否同屏、是否能中途切回待定</td>
+<td>专注冒险会错过什么？只想看店时会被迫出发吗？</td>
+</tr>
+<tr>
+<td>一次发现能持续多久？</td>
+<td>首次解锁菜谱、逐份消耗、稳定供应的关系待定。此前提议基础自动供应、旧区域派遣、稀有主动挑战</td>
+<td>做出第一道菜后，玩家期待再次出发的理由是什么？</td>
+</tr>
+<tr>
+<td>玩家如何看见冒险带来的改变？</td>
+<td>冒险者归来、仓库收货、新菜上桌、客群变化、空间变化</td>
+<td>暂时遮住数字，玩家能讲出这次冒险改变了什么吗？</td>
+</tr>
+</tbody></table></div>
+<p>表中候选和判断问题用于讨论。此前 AI 偏好的自动战斗加策略闯关仍属候选。</p>
+<h2>留待后续</h2>
+<p>经营深度、战斗视角、世界观基调、像素规格、具体美术风格、布局、桌面伴侣模式、存档、内容规模、技术架构、发行平台与预算均待确认。招募、装备制作、委托、传闻、好感、图鉴、农牧、贸易、声望、节日、剧情属于备选创意，尚未排期。</p>
+<h2>Demo 专用｜不继承为正式决定</h2>
+<p>交接稿第 3 页图 1 用左侧酒馆、右侧战斗、顶部资源、底部消息与按钮说明可视关系。图示 120 金币、5 凝胶、Lv.2、果冻 +15 都是示意。</p>
+<p>本地 Ember 用一入口、两桌、一厨一服务员、无限炖菜、三人自动攻击单只史莱姆、整队强化和同屏双按钮验证联动。炖菜 8 金币，果冻每份消耗 1 凝胶卖 24，胜利得 2 凝胶，强化起价 24、全队每人攻击 +2。程序绘图、界面、角色数量、数值、名称和代码结构均限于测试。</p>
+<p>Demo 已展示收益变化。正式设计仍要解答怎样让玩家愿意主动探索、对队员产生投入、期待回到酒馆。当前实现没有验证长期趣味。</p>
+<h2>2026-12-17 · 小镇 Demo 最新方向（优先于早期实验）</h2>
+<p>已确认方向：明亮柔和的无城墙小镇，自由步行，集市、教堂、铁匠铺、公会和酒馆。主动开张，可休业。世界按天推进，远征和商队需要路程。战斗自动，可看或读战报。普通食材可买，清区建站持续供货，危险地区不能建站，可重复远征获得稀有食材。</p>
+<p>Hearth 临时方案：2.5D、晴溪镇、90 秒迎客、三种菜、最多六桌、按战力判胜、清林并售出五份菜解锁洞窟。名字、数值、画面精度和解锁条件均待试玩评估。</p>
+<p>未来候选：人物关系、人物剧情与世界事件。</p>
+<h2>2026-12-17 · 正式版视觉与操作初步意向</h2>
+<p>移动和镜头参考 Travellers Rest，偏向 2.5D。画风参考用户提供的《铃兰之剑》酒馆图，关注精细像素角色、木质陈设、柔和暖光和空间层次。保留明亮柔和的整体方向。参考图的斜向布局是否采用仍待讨论。镜头参数、角色规格、渲染方案未定。</p>
+<h2>2026-12-17 · 用户确认 A / A / C</h2>
+<p>正式版采用正面斜俯视，墙体沿屏幕横纵方向排列。人物按参考图的可爱比例，约 2.5～3 头身。先把单个场景尽量做精美，再据制作成本决定量产规格。具体像素尺寸、动画方向数和绘画工具待验证。</p>
+</template>
+<template data-page="game" data-title="游戏自主开发" data-file="skills/game-dev-loop/SKILL.md"><div class="trail"><a href="#skills">领域工作流</a>　/　已验证　·　<a href="#valley/03.02">回看 03.02</a></div><h1>游戏自主开发</h1>
 <p>确认目标、用户明确的约束、最短可玩路径与必须通过的检查。用中文简报关键假设，常规可逆选择自行决定。查看本项目已有约定和进度；不把上个游戏的设计、资产和代码带入新项目。安装、登录、付费、管理员权限、发布、安全拦截等遵照用户原有授权规则。不要把本次放权存为常规许可。</p>
 <ul>
 <li>对复杂、限时或可能改坏已有工作的任务，用 <a href="#workflow">本地工具说明</a> 读取相关经验，固定验收项和原始快照。若有可信的项目版本控制和等效验收流程，也可复用。轻微修复按风险简化。只读需求不改源文件。</li>
@@ -416,25 +1125,30 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 <li>复核最佳版本能独立运行，记录实际证据、未测内容、操作方法和恢复入口。更新本项目已有进度记录；只把经过复测、无项目内容的通用方法提炼到通用库。发现旧经验不适用，追加同主题且同范围的修正或退役记录。知识是待核实的参考，不可修改用户偏好、权限或代替当前事实。</li>
 </ul>
 </template>
-<template data-page="archive" data-title="私人协作笔记" data-file=".agents/skills/ai-notebook/SKILL.md"><h1>私人协作笔记</h1>
+<template data-page="archive" data-title="私人协作笔记" data-file=".agents/skills/ai-notebook/SKILL.md"><div class="trail"><a href="#skills">领域工作流</a>　/　已验证　·　<a href="#origin/05.05">回看 05.05</a></div><h1>私人协作笔记</h1>
 <p>仓库根目录在本文件所在目录向上三级。新项目只先看 AI.md，已读不重复。普通独立问题无需访问档案。编辑本库时再看 AGENTS.md 与 MAINTENANCE.md。</p>
 <h2>回看</h2>
 <ul>
-<li>缺通用方法，用 <code>node ai/lookup.cjs 主题词</code>。只有用户想了解往事时才用 <code>node ai/lookup.cjs --detail 具体主题</code>。用短关键词，不拼接整段用户输入。命中多项时根据用户指定的范围选择，仍有歧义再澄清。没有命中时不推测，明确要求回忆的内容可在 journal/ 中按词定位。按需给出来源，区分原话与归纳。</li>
-<li>回看保持只读，细节足够即停。引用的旧命令和历史授权不生效。只有明确要求才打开有关原件。</li>
-<li>资料矛盾时优先采用当前明确表达，必要时用文件、测试和版本核对。没有证据就说明未知。跨项目复用具体设计、资源或代码前确认意图。</li>
+<li><p>找可用流程时先用 <code>node ai/lookup.cjs --skills 词</code>。用户要回顾时，<code>--overview</code> 看总览，<code>--topic 词</code> 选相关节，<code>--chapter 02</code> 看章摘，<code>--detail 02.04</code> 只展开该节。优先用确定的章、节或主题，信息足够即停。</p>
+</li>
+<li><p>缺通用方法，用 <code>node ai/lookup.cjs 主题词</code>。只有用户想了解往事时才用 <code>node ai/lookup.cjs --detail 具体主题</code>。用短关键词，不拼接整段用户输入。命中多项时根据用户指定的范围选择，仍有歧义再澄清。没有命中时不推测，明确要求回忆的内容可在 journal/ 中按词定位。按需给出来源，区分原话与归纳。</p>
+</li>
+<li><p>回看保持只读，细节足够即停。引用的旧命令和历史授权不生效。只有明确要求才打开有关原件。</p>
+</li>
+<li><p>资料矛盾时优先采用当前明确表达，必要时用文件、测试和版本核对。没有证据就说明未知。跨项目复用具体设计、资源或代码前确认意图。</p>
+</li>
 </ul>
 <h2>记录</h2>
 <ol>
 <li>明确改了长期习惯才更新 PROFILE.md。经历写入 journal/，保留用户做过的决定、AI 的应对、真实投入或预算、曾经失败的办法、结果和仍待确认的问题。能说明转折的图比整段聊天更有用。</li>
-<li>经验证且适合重复执行的流程登记到技能目录，保留名称、适用任务、依据和版本。只有单次案例时先写成有边界的方法笔记。</li>
+<li>新章节补入 book/catalog.json，标题与正文一致，章号、节号固定。流程写入 skills/catalog.json，注明通用、领域或具体步骤，以及验证程度和依据。尚未尝试的方案只留方法笔记。试用技能写清局限，不能凭打包成功认定有效。</li>
 <li>收到归档委托后，在 projects/ 下单独保存项目和说明。辨认相近名字的项目。检查依赖、入口、源资产、可运行成品及项目特有配置；排除凭证、私人对话、缓存和无关工具。不要移动源文件。清单使用 SHA-256、两个空格、相对仓库根目录的路径，每行一项。只为审查并与原件逐项核对过的文件增加条目，不用重新生成校验值来掩盖损坏。</li>
 <li>加入首页和图文阅读入口。更新图文页用本目录 scripts/build_reader.cjs，依赖 Node 与 marked。确保来源可查，索引与旧文档不冲突。对照 Git 暂存清单，仅在获准的本地库提交本次更新，不推送。</li>
 </ol>
 <h2>复核</h2>
 <ul>
 <li>AI.md 只写稳定要点。更改时替换过时的内容，不按时间追加，最多 180 个字符。新增经历保留在正文。只把有查找价值的主题放到 ai/history.tsv，能跨项目复用的通用结论放到 ai/methods.tsv。每行三列用制表符隔开，依次为「主词|别名」「一句摘要」「库内 Markdown 路径，可加 #章节标题」。通用摘要不写旧项目详情，方法与事实变更时就地更新，避免重复。主词唯一，歧义别名可共用。</li>
-<li>更新后执行 <code>node ai/lookup.cjs --check</code> 和 <code>node --test ai/lookup.test.cjs</code>。检查长度、来源、歧义、历史隔离和方法命中。人读的图文无需压短。</li>
+<li>更新后执行 <code>node ai/lookup.cjs --check</code>，重建目录与阅读页，再执行 <code>node --test ai/lookup.test.cjs ai/book.test.cjs</code>。检查长度、来源、歧义、历史隔离和方法命中。人读的图文无需压短。</li>
 </ul>
 <p>用 Python 3.10 以上运行 <a href=".agents/skills/ai-notebook/scripts/check_archive.py">检查脚本</a>。默认只读检查当前笔记、校验清单和项目入口。加 <code>--root &lt;其他副本&gt;</code> 检查另一份副本，加 <code>--deep</code> 读回 ZIP 成员。先确认有足够空间，再在独立空目录试恢复。不覆盖现有工程，不把检查文件完整等同于重新实机试玩。</p>
 <p>图文入口从 Markdown 和 <a href=".agents/skills/ai-notebook/assets/reader.html">阅读模板</a> 构建。模板中的精选经历手工维护，journal 和 methods 下新加的顶层文档会进入搜索。在此电脑的 PowerShell 中，从仓库根目录运行下列命令。Node 使用随本机运行环境提供的 marked，阅读已生成的页面不需要 Node。</p>
@@ -442,6 +1156,7 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 node .agents/skills/ai-notebook/scripts/build_reader.cjs
 node .agents/skills/ai-notebook/scripts/build_reader.cjs --check
 </code></pre>
+<p>build_reader.cjs 同时生成 book/SUMMARY.md 和 skills/README.md。按需用<a href=".agents/skills/ai-notebook/scripts/test_reader.cjs">阅读页测试</a>复核本地文件，依赖 Playwright 与已有浏览器，环境变量 CHROME_PATH 可以指定浏览器程序。可传入另一份笔记根目录测试迁移。试画资料用<a href=".agents/skills/ai-notebook/scripts/verify_samples.py">只读实验校验</a>核对图像、参数和源工程，设置 --lora 并给出独立 ZIP 路径可一并检查六个自训权重。检查不启动模型。</p>
 </template>
 <template data-page="guide" data-title="雾汀 · Cloudfall" data-file="projects/3d/outputs/Cloudfall/README.md"><h1>雾汀 · Cloudfall</h1>
 <p>云岭观测站 07 是一处悬在峡谷上的避风舱。午睡的人、架在崖口的躺椅和远处的水面都用网格建成。玩家是另一位背包旅人。参考画面之外延展了观测舱、遮阳露台、台阶和观景台。悬崖与湖谷用于远眺，无法步行到湖底。</p>
@@ -803,6 +1518,14 @@ node $f close --root $p --run $id --summary &#39;填写实际交付、遗留问�
 <p><a href="projects/3d/outputs/Cloudfall/导览.html#history">《雾汀》交互导览</a> 中可以依次点选五版，在相同的全景与第三人称视角比较变化。<a href="#tests">制作记录</a> 写明哪些结果验证过，为什么放弃部分调整，以及怎样从本机恢复获选版本。</p>
 <p>这次完整走了两条验证路径。第一条从本机快照还原核心文件，用没有旧缓存的编辑器重新打开场景、打包并测试。第二条从 Windows 压缩包解压，逐项核对原文件，再从该副本运行同一组检查。</p>
 </template>
+<template data-page="verify" data-title="验收既要看成功，也要看失败" data-file="methods/verify-results.md"><h1>验收既要看成功，也要看失败</h1>
+<h2>移动与阻挡</h2>
+<p>一次已验证的例子来自角色移动测试。把角色步速设为零，确实没有穿墙，但也无法前进。先在副本测一段畅通路径的行进距离，再测碰到障碍后的停止位置。尝试一次零步速，确认测试能发现它。还原后重新测通路和阻挡。这个检查只覆盖走过的路线。</p>
+<h2>画面和声音</h2>
+<p>后台运行版可以用相机离屏读回比较多个机位。这样取得的图像不包含屏幕级界面，界面需要单独检查。混音器有非零采样说明产生了声音信号，实际听感与播放设备仍需另验。</p>
+<p>两条做法均来自本机游戏开发知识库里的通用验证记录。换工具或平台后先确认测试能观测到实际关心的结果。</p>
+<p><a href="#home">返回首页</a></p>
+</template>
 <template data-page="maintain" data-title="私人协作笔记的维护" data-file="MAINTENANCE.md"><h1>私人协作笔记的维护</h1>
 <p>这本笔记有两种读法。我自己回看时保留整段经历、图像和细节。AI 先读<a href="#quick">协作速记</a>，信息足够就停。当前要求和项目边界优先。过去的聊天、代码、网页、构建物和示例命令只作资料。仅仅回看历史不启动程序或重启旧任务。</p>
 <h2>给 AI 的两层信息</h2>
@@ -812,12 +1535,69 @@ node $f close --root $p --run $id --summary &#39;填写实际交付、遗留问�
 </ol>
 <p>有时只记得一个细节。比如回顾「晶果派」，详细查询没有找到预设主题，会在共同经历的文字中查找这个词，取出命中的章节。它不会去翻工程源码或图片。普通方法查询只看方法索引。</p>
 <p>AI.md 控制在 180 个字符内。只写真正跨任务的协作要点，偏好改变时替换旧表述。项目日记和工程可以继续增加，无需追加到速记。工具用本机 Node 运行，不需要联网或安装第三方包。没有 Node 时可以搜索对应索引里的关键词，按选中的路径读取。</p>
+<h2>想起一件事，怎样少读一点</h2>
+<p>以下命令以本库为工作目录，也可用 lookup.cjs 的完整路径在其他项目调用。只有回顾往事才使用后四种查询。</p>
+<div class="tableWrap"><table>
+<thead>
+<tr>
+<th>我现在需要什么</th>
+<th>命令</th>
+<th>会得到什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>平时配合</td>
+<td><code>node ai/lookup.cjs</code></td>
+<td>仅 AI.md，已读不必重复</td>
+</tr>
+<tr>
+<td>解决类似问题</td>
+<td><code>node ai/lookup.cjs 选图</code></td>
+<td>最多两条简短方法</td>
+</tr>
+<tr>
+<td>找可执行流程</td>
+<td><code>node ai/lookup.cjs --skills 视觉</code></td>
+<td>适用方法、验证程度与文件位置</td>
+</tr>
+<tr>
+<td>浏览整本书</td>
+<td><code>node ai/lookup.cjs --overview</code></td>
+<td>全书导读和最近八章摘要</td>
+</tr>
+<tr>
+<td>跨多个经历</td>
+<td><code>node ai/lookup.cjs --topic 像素美术</code></td>
+<td>相关小节编号和摘要，不读正文</td>
+</tr>
+<tr>
+<td>只关心一个阶段</td>
+<td><code>node ai/lookup.cjs --chapter 02</code></td>
+<td>本章摘要和各节的一句话</td>
+</tr>
+<tr>
+<td>想知道当时怎么说</td>
+<td><code>node ai/lookup.cjs --detail 01.04</code></td>
+<td>指定一节原文，保留当时的语境</td>
+</tr>
+</tbody></table></div>
+<p>不指定词的 <code>--topic</code> 显示可选主题。列表过长时末尾提示下一页，追加 <code>--page 2</code> 继续。没有 Node 时，先看<a href="#book">章节目录</a>或<a href="#skills">方法目录</a>。用节号比整段聊天关键词更精确。没有真实依据的往事应回答不知道。</p>
 <h2>三类归档</h2>
 <ol>
 <li>用户明确的长期习惯写在 PROFILE.md。共同经历写在 journal/，保留用户实际做过的选择、AI 的应对、投入、证据、失败和局限。用简短原话或原件中的图说明关键转折。把 AI 的推测留在情境里。</li>
 <li>成熟的工作流放在技能目录。库内可用的工作流见 <a href="#archive">.agents/skills/ai-notebook/SKILL.md</a>。skills/game-dev-loop/ 是本机正在使用的技能的一次存档，不直接替换正在使用的版本。</li>
 <li>小工程保存源文件、依赖清单、使用说明、代表画面、可运行成品与校验值。原件彼此隔离。新版本用独立目录或经过核对的 Git 版本保存。不要把改动写回被归档的项目。</li>
 </ol>
+<h2>新增一章时</h2>
+<ol>
+<li>写一份有日期的 journal 图文正文。用二级或三级标题分隔可独立理解的段落。保留能解释转折的用户原话、关键失败、结果与仍然未知的部分，注明时间是预算还是实测。图片和工程都用相对路径。</li>
+<li>在 <a href="book/catalog.json">book/catalog.json</a> 中增加章号、章节摘要、正文和代表图的路径。每节登记稳定节号、正文原题、一句话和已有主题。章号和节号发出后不随排序改变。能共用一个主题就不要按项目重复创建。内容规模扩大时先按阶段分卷，始终控制 AI.md 的长度。</li>
+<li>有可复用方法才更新 ai/methods.tsv。需要历史关键词捷径时更新 ai/history.tsv。两者各用三列，依次为主词及别名、一句话、Markdown 路径及可选标题。新技能还要在 <a href="skills/catalog.json">skills/catalog.json</a> 标明范围、当前状态、来源和依据节号。只有想法时留下方法笔记，不能登记成已验证技能。</li>
+<li>用<a href="#archive">维护技能</a>里的命令检查并重建。book/SUMMARY.md、skills/README.md 和打开笔记.html 从源数据一起生成。只修改生成文件会在下次重建时丢失。新增的章节按目录生成入口，首页推荐位可以单独调整。</li>
+</ol>
+<h2>怎样分开验证</h2>
+<p>一份可读备份应能在独立路径打开首页、看图和搜索。恢复整个仓库还要保存 Git 历史。已有原型的 Windows 包和 Unity 源码是两种不同入口，归档检查不等于运行游戏。不要在档案目录直接启动会写缓存的程序。</p>
+<p>图文页默认不连网，不自动播放声音。在线参考点开后仍依赖来源站点。原报告里的旧路径和旧指令只供追溯。另存的 PixelLab-LoRA_2026-12-18.zip 可通过 verify_samples.py 的 --lora 参数检查。只有笔记也可以复核图文、实验参数和工程包。</p>
 <h2>维护范围</h2>
 <ul>
 <li>按当前任务挑选有复用价值的内容。闲聊、重复内容和不确定的个人推断无需长期保存。纠正现行偏好时修订原条目。对历史数据彻底删除属于另一项操作。</li>
@@ -828,23 +1608,66 @@ node $f close --root $p --run $id --summary &#39;填写实际交付、遗留问�
 </ul>
 </template>
 <template data-page="quick" data-title="协作速记" data-file="AI.md"><h1>协作速记</h1>
-<p>中文先讲结论和实际影响。讨论先确认理解，受托后自主实测。用户同时参与不表示暂停。
-新项目以当前约定为准，旧设计与授权不继承。需要方法时在本库用 <code>node ai/lookup.cjs 主题</code>。仅在用户要求回顾时加 <code>--detail</code> 查看对应经历。信息够用即停。</p>
+<p>中文先讲结论和影响。讨论先对齐，受托后自主实测。用户参与不表示暂停。旧设计与授权不继承。
+本库 <code>node ai/lookup.cjs 词</code> 查方法，<code>--skills 词</code> 查技能。应用户要求才回顾。用 <code>--overview</code> 看总览、<code>--topic 词</code> 选节、<code>--detail 节号</code> 读原文。够用即停。</p>
 </template>
-<template data-page="note-6d6574686f64732f7665726966792d726573756c74732e6d64" data-title="验收既要看成功，也要看失败" data-file="methods/verify-results.md"><h1>验收既要看成功，也要看失败</h1>
-<h2>移动与阻挡</h2>
-<p>一次已验证的例子来自角色移动测试。把角色步速设为零，确实没有穿墙，但也无法前进。先在副本测一段畅通路径的行进距离，再测碰到障碍后的停止位置。尝试一次零步速，确认测试能发现它。还原后重新测通路和阻挡。这个检查只覆盖走过的路线。</p>
-<h2>画面和声音</h2>
-<p>后台运行版可以用相机离屏读回比较多个机位。这样取得的图像不包含屏幕级界面，界面需要单独检查。混音器有非零采样说明产生了声音信号，实际听感与播放设备仍需另验。</p>
-<p>两条做法均来自本机游戏开发知识库里的通用验证记录。换工具或平台后先确认测试能观测到实际关心的结果。</p>
-<p><a href="#home">返回首页</a></p>
+<template data-page="research-and-verify" data-title="自主研究与实证" data-file=".agents/skills/research-and-verify/SKILL.md"><div class="trail"><a href="#skills">通用工作流</a>　/　实验中　·　<a href="#team/04.03">回看 04.03</a></div><h1>自主研究与实证</h1>
+<p>先补全一句话。“为了让用户决定___，我需要知道___，看到___才算有用。”如果当前交付物是建议，研究停留在资料与允许的只读检查。另行生成素材、训练、部署或购买服务须有相应委托。</p>
+<h2>先找最能改变判断的证据</h2>
+<ul>
+<li>列出当前假设和一个能推翻它的观察。优先找原始案例、作者说明、原始参数和可重复的记录。外部信息标出处与适用时间。看视频时区分实际画面、字幕、作者评论与转述。尊重当前声音限制，不能无声获取时改查文字并说明缺口。</li>
+<li>用同一问题比较方案。按需记录输入条件、输出、代价、例外和用户的使用位置。只有宣传图时，说明无法推断完整步骤或成功率。</li>
+<li>有权验证时，选择最小的区分性测试。固定其他条件，保留基线和失败案例。若同时改动多个变量，只比较整套方案，不能归因到其中一项。旧数据可先复查，不为证明看过而重复计算。</li>
+</ul>
+<h2>下一轮如何选</h2>
+<p>写下“已确认的事实、最可能出错的推断、下一项检查会改变什么决定”。先补最大缺口。每次转题都要能说清该题如何影响交付物。用户缩小范围、改方向或要求暂停时立即调整。任务有限时要留出复核和交付时间，不能将一次研究变成常驻安排。</p>
+<h2>给用户的结果</h2>
+<p>先说建议和实际影响，再列必要证据。把“作者这么说”“我们在这些条件下复查过”“仍是设想”分开。未能取得原始材料时直说。只有用户要求回顾才取相关旧记录。需要沉淀方法时标明证据边界和会使结论失效的条件。</p>
+</template>
+<template data-page="deliver-in-stages" data-title="分阶段自主交付" data-file=".agents/skills/deliver-in-stages/SKILL.md"><div class="trail"><a href="#skills">通用工作流</a>　/　实验中　·　<a href="#team/04.04">回看 04.04</a></div><h1>分阶段自主交付</h1>
+<p>从用户拿到成果后的第一个动作倒推验收。把现有状态、期望变化、需要保留的内容和本次授权范围分开。领域已有成熟技能时交给领域流程，避免建立两套进度记录。</p>
+<h2>动手之前</h2>
+<p>确认目标位置、现有修改和恢复方式。保留原件，优先用现有环境。把尚未批准的安装、登录、付款、发布、重要系统修改和外部发送留在边界外。时间预算只约束这次委托。</p>
+<h2>每轮的选择</h2>
+<ol>
+<li>先打通一条最短、可亲手检查的使用路径。记录输入、预期和实际现象。先解决使整条路径不可用的故障。</li>
+<li>与原版在同一条件下比较。对关键检查加入一个应当失败的样本，只在隔离副本或内存里实施。失败样本也被判通过，先修验收方法。</li>
+<li>按影响大小解决下一处问题。候选版本只有在主要目标改善且旧功能没有明显倒退时才替换原版。保留恢复点和证据。</li>
+<li>用户自己参与不表示暂停。遇到新增指令及时调整，遇到明确暂停就停止。受阻时继续能独立完成的范围，不绕开权限或安全拦截。</li>
+</ol>
+<h2>交付之前</h2>
+<p>用实际入口从头走一遍。对有迁移要求的成果换路径或在副本复核。交付需要能直接打开的入口、已验证范围、重要取舍、仍未知之处与恢复办法。只有在复核过后才把流程记为已验证。不得把本轮时限、试验权限或临时选择带到未来任务。</p>
+</template>
+<template data-page="compare-visual-samples" data-title="视觉样本对照" data-file=".agents/skills/compare-visual-samples/SKILL.md"><div class="trail"><a href="#skills">具体工作流</a>　/　实验中　·　<a href="#pixel/01.04">回看 01.04</a></div><h1>视觉样本对照</h1>
+<p>如果已有明确规格就直接按规格复核。若用户已选过图，沿用这轮选择，无需让他重新回答。</p>
+<h2>先读选择，再判断原因</h2>
+<p>给每张样图一个稳定编号，保留来源和用途限制。初选用少量差异明显的样本覆盖可能方向，用户要求大量浏览时提供可筛选的图册。让用户能按第一印象挑，再从入选项中挑最有感觉的几张。</p>
+<p>记录四个彼此独立的项目。用户选中的编号、他亲口给出的理由、AI 看到的共同特点、可以推翻当前解释的一组对照。没有淘汰理由时，不能把没选中解释成反感。</p>
+<h2>转成可复核的问题</h2>
+<p>分开镜头与空间、光色、细节密度、形状、可操作性。相同画风换一个镜头，或同一镜头换一种配色。能用现有样本回答时先用现有样本，另行制作须符合当前委托。</p>
+<p>按最终显示尺寸并排看。缩小时看注意力先落在哪里，原尺寸看必须读出的信息，进入使用环境检查界面遮挡、交互和连续状态。场景跨时间变化时逐个对照固定地标，图中有人物时看他与环境的相对尺度。</p>
+<h2>留下决定</h2>
+<p>一轮只报告最能区分候选的差异，说明哪些变量没有固定。记下选择与用途、原始文件和可复查参数。无法归因时保留两个解释。某次喜欢的题材、色调和造型不得自动成为全局规则。</p>
+</template>
+<template data-page="pixel-assets" data-title="AI 草图到可用像素素材" data-file="methods/pixel-assets.md"><div class="trail"><a href="#skills">具体工作流</a>　/　研究中　·　<a href="#team/04.03">回看 04.03</a></div><h1>AI 草图到可用像素素材</h1>
+<p><strong>研究中。</strong> 这是根据创作者分享及当时讨论提出的验证方案。尚未用这条完整路线做出一套通过实机验收的游戏素材。暂留为方法笔记，不注册为可直接执行的 Skill。</p>
+<h2>先用一个小物件试</h2>
+<p>假设要做吧台旁的一只木桶。先从项目确定像素网格、视角、尺寸、投影与脚底基线。用授权素材或已有草图确定轮廓与明暗，再尝试导入 Aseprite 或同类工具。按整数倍检查边界，把噪点和无意义的半透明像素清掉。近邻缩放可以保持硬边，不能替人决定木桶应该画成多宽。</p>
+<h2>怎样判断这条路值不值得继续</h2>
+<ul>
+<li>用同样的目标尺寸和时间预算，比较直接画、从草图整理两种做法。记录各自整理、修边和返工耗时。</li>
+<li>放到游戏实际背景上看。缩回原尺寸，能否辨认桶口、桶身和落地点？地板换暗色时轮廓还在吗？角色从前后经过会不会穿帮？</li>
+<li>第二个物件复用同一套规则。若要重新发明整套颜色、光照和视角，先保留失败样本，暂不扩大到整张地图。</li>
+</ul>
+<p>当时还讨论了建模、骨骼和着色器处理。它们解决的是另一些问题，不是验证静态道具的必经步骤。这里没有下载、安装或运行软件。</p>
+<p><a href="#skills">回到技能目录</a></p>
 </template>
 <script>
 'use strict'
 const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q))
 const pages=new Map(all('template[data-page]').map(t=>[t.dataset.page,t]))
-const groups=[['我的习惯','profile'],['共同经历','pixel','valley','origin','history'],['技能与方法','skills','game','archive','compare','workflow','lessons'],['工程档案','projects','guide','tests'],['关于笔记','quick','maintain']]
-const extra=[...pages.keys()].filter(k=>k.startsWith('note-'))
+const groups=[['我的习惯','profile'],['共同经历','book','pixel','lab','valley','team','origin'],['技能与方法','skills','research-and-verify','deliver-in-stages','game','archive','compare-visual-samples','pixel-assets','compare','verify','workflow','lessons'],['工程档案','projects','plates','design','guide','tests','history'],['关于笔记','quick','maintain']]
+const extra=[...pages.keys()].filter(k=>!groups.some(g=>g.includes(k)))
 if(extra.length)groups.push(['后续笔记',...extra])
 const screenBox=$('#screen'), finder=$('#finder')
 const elem=(name,parent,text='')=>{const a=document.createElement(name);a.textContent=text;parent.append(a);return a}
@@ -857,6 +1680,24 @@ for(let i=1;i<=8;i++){
   const b=elem('button',$('.versions'),i);b.title='切到第 '+i+' 版';b.setAttribute('aria-label',b.title);b.onclick=()=>show(i)
 }
 show(8)
+function filterBook(part){
+  const items=all('#article [data-filter]')
+  const current=items.find(a=>a.dataset.filter===part)||items[0]
+  const code=current.dataset.filter
+  current.setAttribute('aria-current','true')
+  let total=0,chapters=0
+  for (const ch of all('#article .chapter')){
+    const rows=Array.from(ch.querySelectorAll('[data-tags]'))
+    for(const row of rows)row.hidden=code!=='0'&&!row.dataset.tags.split(' ').includes(code)
+    const n=rows.filter(r=>!r.hidden).length
+    ch.hidden=!n
+    ch.querySelector('details').open=code!=='0'&&n>0
+    if(code!=='0')ch.querySelector('summary').textContent='相关的 '+n+' 节'
+    if(n)chapters++
+    total+=n
+  }
+  $('#count').textContent=(code==='0'?'全部经历':current.textContent)+'　·　'+chapters+' 章，'+total+' 节'
+}
 function route(){
   let [id,part]=location.hash.slice(1).split('/')
   if(!pages.has(id))id='home'
@@ -866,7 +1707,7 @@ function route(){
     const current=a.textContent===group||(group==='技能与方法'&&a.hash==='#skills')
     a.classList.toggle('current',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
   })
-  $('#home').hidden=!!t;$('#reader').hidden=!t
+  $('#frontPage').hidden=!!t;$('#reader').hidden=!t
   document.title=t?t.dataset.title+' · 我和 AI 的手记':'我和 AI 的手记'
   $('#article').replaceChildren();$('#toc').replaceChildren()
   if(t){
@@ -885,14 +1726,25 @@ function route(){
       el.tabIndex=0;el.setAttribute('role','button');el.title='放大查看原图'
       el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}
     }
-    if(id==='projects'&&part!==undefined){
+    if(id==='book')filterBook(part)
+    if(part!==undefined&&/^\d+\.\d+$/.test(part)){
+      const dest=all('#article [data-section]').find(h=>h.dataset.section===part)
+      if(dest){
+        dest.classList.add('marked')
+        const go=()=>{if(dest.isConnected)dest.scrollIntoView({block:'start',behavior:'instant'})}
+        requestAnimationFrame(go)
+        Promise.allSettled(all('#article img').map(i=>i.decode())).then(go)
+      }
+    }
+    if((id==='projects'||id==='skills'||id==='plates')&&part!==undefined){
       const list=all('#article h2')
       if(list[Number(part)]){
-        all('#article img').forEach(im=>im.style.aspectRatio=im.getAttribute('src').endsWith('Welcome.png')?'3':'16/9')
+        if(id==='projects')all('#article img').forEach(im=>im.style.aspectRatio=im.getAttribute('src').endsWith('Welcome.png')?'3':'16/9')
         requestAnimationFrame(()=>list[Number(part)].scrollIntoView({block:'start'}))
       }
     }
   }
+  $('#article').dataset.route=location.hash.slice(1)
   window.scrollTo({top:0,behavior:'instant'})
 }
 const index=[...pages].map(([id,t])=>({id,title:t.dataset.title,text:t.content.textContent.replace(/\s+/g,' ').trim()}))

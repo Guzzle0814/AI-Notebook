@@ -1,0 +1,120 @@
+[
+  {
+    "id": "research-and-verify",
+    "title": "自主研究与实证",
+    "level": "通用",
+    "status": "实验中",
+    "note": "先定义需要做的决定，查证与反例并行。",
+    "tags": [
+      "学习",
+      "自主学习",
+      "自主研究",
+      "调研",
+      "研究",
+      "视频",
+      "查资料",
+      "自主"
+    ],
+    "evidence": "04.03",
+    "limit": "研究中纠偏的经验已记录，新技能尚缺跨任务复测。",
+    "source": ".agents/skills/research-and-verify/SKILL.md"
+  },
+  {
+    "id": "deliver-in-stages",
+    "title": "分阶段自主交付",
+    "level": "通用",
+    "status": "实验中",
+    "note": "保留基线，先跑通关键路径，再用反例验证。",
+    "tags": [
+      "自主交付",
+      "验收",
+      "交付",
+      "自主执行",
+      "自主开发",
+      "自主",
+      "自主做事",
+      "分阶段"
+    ],
+    "evidence": "04.04",
+    "limit": "从原型和笔记维护中提炼，尚未验证任意领域都适用。",
+    "source": ".agents/skills/deliver-in-stages/SKILL.md"
+  },
+  {
+    "id": "game-dev-loop",
+    "title": "游戏自主开发",
+    "level": "领域",
+    "status": "已验证",
+    "note": "用实际操作路径比较候选版本，保留恢复点。",
+    "tags": [
+      "游戏",
+      "游戏开发",
+      "原型",
+      "Unity",
+      "3D场景",
+      "Blender",
+      "场景开发"
+    ],
+    "evidence": "03.02",
+    "limit": "验证过场景与步行检查，未验证完整游戏的长期可玩性。",
+    "source": "skills/game-dev-loop/SKILL.md"
+  },
+  {
+    "id": "ai-notebook",
+    "title": "私人协作笔记",
+    "level": "领域",
+    "status": "已验证",
+    "note": "分开速记和经历，核对归档原件与阅读入口。",
+    "tags": [
+      "记忆",
+      "归档",
+      "备份",
+      "笔记",
+      "回顾",
+      "知识库",
+      "历史"
+    ],
+    "evidence": "05.05",
+    "limit": "本地副本、检索和链接有检查，其他设备的环境需另备。",
+    "source": ".agents/skills/ai-notebook/SKILL.md"
+  },
+  {
+    "id": "compare-visual-samples",
+    "title": "视觉样本对照",
+    "level": "具体",
+    "status": "实验中",
+    "note": "分开镜头、氛围和用途，在实际尺寸复核选择。",
+    "tags": [
+      "视觉",
+      "像素美术",
+      "画风",
+      "审美",
+      "样图",
+      "对照",
+      "选图",
+      "选样",
+      "像素"
+    ],
+    "evidence": "01.04",
+    "limit": "酒馆案例帮助澄清需求，未做跨项目复测。",
+    "source": ".agents/skills/compare-visual-samples/SKILL.md"
+  },
+  {
+    "id": "pixel-assets",
+    "title": "AI 草图到像素素材",
+    "level": "具体",
+    "status": "研究中",
+    "note": "先在一个道具上验证缩放、修边、落地点和耗时。",
+    "tags": [
+      "像素美术",
+      "像素",
+      "Aseprite",
+      "道具",
+      "像素素材",
+      "AI草图",
+      "像素整理"
+    ],
+    "evidence": "04.03",
+    "limit": "仅有案例与试验设计，未跑通完整流程。",
+    "source": "methods/pixel-assets.md"
+  }
+]

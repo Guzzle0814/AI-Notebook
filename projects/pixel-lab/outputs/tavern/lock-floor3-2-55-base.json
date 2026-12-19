@@ -1,0 +1,37 @@
+{
+  "job": {
+    "name": "lock-floor3-2-55-base",
+    "weights": {},
+    "scene": "innshift, pixelart, top down orthographic RPG gameplay, horizontal tavern bar, tiny chibi customers sitting at wooden tables, clear aisles, innkeeper serving stew, warm amber lighting, oak floor, teal accents, 16 bit pixel art",
+    "seed": 2287,
+    "w": 1344,
+    "h": 768
+  },
+  "params": {
+    "prompt": "innshift, pixelart, top down orthographic RPG gameplay, horizontal tavern bar, tiny chibi customers sitting at wooden tables, clear aisles, innkeeper serving stew, warm amber lighting, oak floor, teal accents, 16 bit pixel art",
+    "negative_prompt": "side scrolling, side view, portrait, giant heads, empty room, low angle, isometric, vanishing point, tilted walls, text, watermark, interface, blurry",
+    "strength": 0.55,
+    "num_inference_steps": 40,
+    "guidance_scale": 5.5,
+    "original_size": [
+      768,
+      1344
+    ],
+    "target_size": [
+      768,
+      1344
+    ]
+  },
+  "seed": 2287,
+  "reference": {
+    "image": "floor3-2.png",
+    "sha256": "35cc0f0d5ae767c2c858ade80cf5de67be7f289a8302ac550bf8feb3963f30e0",
+    "seed": 218,
+    "metadata": "floor3-2.json"
+  },
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "pipeline": "StableDiffusionXLImg2ImgPipeline",
+  "scheduler": "EulerAncestralDiscreteScheduler",
+  "files": [],
+  "seconds": 3.6930997000308707
+}

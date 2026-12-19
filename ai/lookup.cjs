@@ -1,6 +1,7 @@
 // Offline, read-only retrieval. Only --detail or the maintenance check opens source notes.
 const fs = require('node:fs')
 const path = require('node:path')
+const shelf = require('./book.cjs')
 const root = path.resolve(__dirname, '..')
 const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim()
 const norm = s => s.normalize('NFKC').toLowerCase().trim().replace(/\s+/gu, ' ')
@@ -87,15 +88,22 @@ function check() {
       if (!excerpt(item.source)) throw Error('缺少来源 '+item.source)
     }
   }
+  shelf.validate(shelf.book(),shelf.skills(),excerpt)
   return 'OK'
 }
 function lookup(args) {
   if(args[0]==='--check') return check()
   const detail=args[0]==='--detail'
   if(args.length===0) return capped(read('AI.md'),180)
-  if(!detail && args[0].startsWith('--')) throw Error('用法：node ai/lookup.cjs [--detail] 主题词')
+  if(['--overview','--topic','--chapter','--skills'].includes(args[0]))return shelf.summaries(args)
+  if(!detail && args[0].startsWith('--')) throw Error('用法 node ai/lookup.cjs [--skills|--overview|--topic|--chapter|--detail] 主题词或编号')
   const query=args.slice(detail?1:0).join(' ').trim()
   if(!query) return '请指定主题，如“选图”或“雾汀”。'
+  if(detail && /^[\d.．]+$/.test(query)) {
+    if(!/[.．]/.test(query))return shelf.summaries(['--chapter',query])
+    const s=shelf.findSection(query)
+    return s?'历史资料，仅供回顾。'+s.id+' · '+s.source+'\n\n'+excerpt(s.source):'没有该节号。请用 --chapter 查看章内目录。'
+  }
   const rows=catalog(read(detail?'ai/history.tsv':'ai/methods.tsv'))
   let hits=match(query,rows)
   if(detail && !hits.length) hits=journalMatches(query)

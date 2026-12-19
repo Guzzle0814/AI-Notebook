@@ -75,6 +75,7 @@ article th{background:#e5ebe5;text-align:left;color:var(--teal)}
 article td,article th{padding:10px 12px;vertical-align:top;min-width:95px;border-bottom:1px solid var(--line)}
 article table:has(img){table-layout:fixed}
 article td:has(img){padding:4px}article td img{margin:0}
+article td img[src*="/references/"]{width:100%;aspect-ratio:2/3;object-fit:contain;background:#e8ece9}
 .source{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin:38px 0 0;padding:12px 0;display:flex;gap:20px;justify-content:space-between}
 dialog{border:none;color:var(--ink);padding:0;border-radius:14px;background:#fffef9;width:min(650px,93vw);box-shadow:0 25px 90px #061e2080}
 dialog::backdrop{background:#122523a6;backdrop-filter:blur(2px)}
@@ -94,31 +95,55 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 .jump{display:none}
 @media(max-width:900px){.jump{display:block;border-bottom:1px solid var(--line);margin:0 0 15px;color:var(--teal);font-size:14px}.jump summary{cursor:pointer;padding-bottom:10px}.jump a{display:block;border-top:1px solid var(--line);padding:9px 0}.jump a.here{font-weight:700}}
 @media(max-width:690px){article table:has(img) td img{width:100%}.heroTitle{padding-top:8px}.heroTitle small{text-shadow:0 1px 5px #000}}
+.trail,.next{font-size:14px;color:var(--muted);margin-bottom:20px}
+.next{display:flex;align-items:baseline;justify-content:space-between;gap:1em;flex-wrap:wrap;border-top:1px solid var(--line);margin:34px 0 0;padding:20px 0 0}
+.sectionId{display:inline-block;font:italic 17px Georgia;letter-spacing:.03em;margin-right:13px}
+article a.sectionId{color:var(--wax);text-decoration:none}
+article [data-section]{scroll-margin-top:18px}
+article [data-section].marked{border-color:var(--wax)}
+.topics{display:flex;gap:9px 8px;flex-wrap:wrap}
+article .topics a{background:#e9ede6;color:#2a554a;text-decoration:none;font:500 14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;border-radius:20px;padding:6px 14px}
+.topics a[aria-current],.topics a:hover{color:#fff;background:var(--teal)}
+.lead{color:#3c5149;max-width:46em;line-height:1.85;margin:-6px 0 22px}
+#count{color:var(--muted);font-size:14px;min-height:1.4em;margin:14px 0 9px}
+.chapter{border-top:1px solid #c9d3cb;padding:24px 0 19px}
+.chHead{display:grid;grid-template-columns:152px minmax(0,1fr);gap:22px;align-items:center}
+.chHead img{aspect-ratio:1.45;width:100%;height:auto;object-fit:cover;margin:0;background:var(--cream)}
+.chHead h2{font-size:22px;border:none;margin:4px 0 6px;padding:0}
+.chHead h2 a{color:var(--ink);text-decoration:none}.chHead h2 a:hover{color:var(--teal);text-decoration:underline}
+.chHead p{margin:0;color:#475751;font-size:15px;line-height:1.75}
+.chHead small{font-size:13px;color:var(--wax);display:block;line-height:1.4}
+.chapter details{margin:9px 0 0 174px}
+.chapter summary{cursor:pointer;color:var(--teal);font-size:14px}
+article .sub{display:grid;grid-template-columns:52px 1fr;gap:4px;font-size:15px;padding:10px 4px;line-height:1.75;border-top:1px dashed var(--line);text-decoration:none}
+article .sub:hover{background:#e8eee7}.sub small{font-size:14px;color:var(--muted);display:block}
+.sub span{color:var(--wax);font:italic 15px/1.75 Georgia}
+@media(max-width:650px){.chHead{grid-template-columns:85px minmax(0,1fr);gap:13px;align-items:start}.chHead img{margin-top:4px;aspect-ratio:.92}.chHead h2{font-size:19px}.chHead p{font-size:14px}.chapter details{margin:12px 0 0}.chHead small{font-size:12px}.topics{gap:6px}article .topics a{font-size:13px;padding:6px 11px}.lead{margin-top:0}.chapter{padding:18px 0}}
 </style>
 </head>
 <body>
 <header><div class="shell">
 <a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#185347"/><path d="M7 10q7-1 12 3v18q-4-4-12-3zM33 10q-7-1-12 3v18q5-4 12-3z" fill="#fff5d9"/><path d="M25 9h5v12l-2.5-2-2.5 2z" fill="#d3744c"/></svg>我和 AI 的手记</a>
-<nav aria-label="笔记目录"><a href="#home">首页</a><a href="#profile">我的习惯</a><a href="#valley">共同经历</a><a href="#skills">AI 技能</a><a href="#projects">工程档案</a></nav>
+<nav aria-label="笔记目录"><a href="#home">首页</a><a href="#profile">我的习惯</a><a href="#book">共同经历</a><a href="#skills">AI 技能</a><a href="#projects">工程档案</a></nav>
 <button class="searchOpen" id="searchOpen"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索笔记<kbd>Ctrl K</kbd></button>
 </div></header>
 <main class="shell">
-<section id="home">
+<section id="frontPage">
 <div class="hero">
 <img id="vista" alt="第 8 版，雾汀的峡谷与卧榻" src="projects/3d/outputs/Cloudfall/Preview/History/Vista8.png" fetchpriority="high">
-<a class="heroTitle" href="#valley"><small>2026 年 12 月　 /　共同经历 02</small><h1>从一间酒馆到《雾汀》 <span>↗</span></h1></a>
+<a class="heroTitle" href="#valley"><small>2026 年 12 月　 /　共同经历 03</small><h1>从一间酒馆到《雾汀》 <span>↗</span></h1></a>
 <div class="versions" role="group" aria-label="切换雾汀的八个版本"><label>同机位对比</label></div>
 </div>
 <div class="row">
-<section class="group"><h2><span>01</span>共同记录<a href="#profile">我的习惯 ↗</a></h2>
-<a class="entry" href="#pixel"><img src="projects/early/hall.png" alt=""><div><b>从选参考图到走进酒馆</b><small>12 月 16–18 日 · 像素美术与实机</small></div></a>
-<a class="entry" href="#valley"><img src="projects/3d/outputs/Cloudfall/Preview/Moonlight.png" alt=""><div><b>第一人称酒馆与《雾汀》</b><small>12 月 18–19 日 · 两次 3D 场景实验</small></div></a>
-<a class="entry" href="#origin"><span class="tag ochre">01</span><div><b>为什么给自己建这本笔记</b><small>12 月 19 日 · 长期协作的起点</small></div></a>
+<section class="group"><h2><span>01</span>共同记录<a href="#book">按主题翻阅 ↗</a></h2>
+<a class="entry" href="#pixel"><img src="projects/early/hall.png" alt=""><div><b>从远征的食材到一盘菜</b><small>第 01 章 · 五次玩法试验</small></div></a>
+<a class="entry" href="#lab"><img src="projects/pixel-lab/outputs/CheckpointTrial/129879-2.png" alt=""><div><b>夜里消失的那扇门</b><small>第 02 章 · 像素美术与实机</small></div></a>
+<a class="entry" href="#book"><img src="projects/3d/outputs/Cloudfall/Preview/Moonlight.png" alt=""><div><b>翻开全部章节</b><small>按经历、主题或关键决定回看</small></div></a>
 </section>
 <section class="group"><h2><span>02</span>AI 技能<a href="#skills">看用法 ↗</a></h2>
-<a class="entry" href="#game"><span class="tag">3D</span><div><b>游戏自主开发</b><small>game-dev-loop</small></div></a>
-<a class="entry" href="#archive"><span class="tag">Aa</span><div><b>私人协作笔记</b><small>ai-notebook</small></div></a>
-<a class="entry" href="#compare"><span class="tag ochre">A/B</span><div><b>怎样用样本理解需求</b><small>方法笔记 · 从选图开始</small></div></a>
+<a class="entry" href="#skills/0"><span class="tag">01</span><div><b>通用 · 研究与交付</b><small>怎样自主学习和实测</small></div></a>
+<a class="entry" href="#skills/1"><span class="tag">02</span><div><b>领域 · 开发与归档</b><small>游戏原型和私人笔记</small></div></a>
+<a class="entry" href="#skills/2"><span class="tag ochre">A/B</span><div><b>具体 · 视觉样本对照</b><small>从选图到实际使用尺寸</small></div></a>
 </section>
 <section class="group"><h2><span>03</span>工程原件<a href="#projects">打开指南 ↗</a></h2>
 <a class="entry" href="#projects/0"><img src="projects/3d/outputs/Entry.png" alt=""><div><b>第一人称酒馆</b><small>EmberInn · Unity 双场景</small></div></a>
@@ -140,8 +165,8 @@ input{width:100%;min-width:0;padding:10px 14px;border-radius:8px;border:1px soli
 'use strict'
 const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q))
 const pages=new Map(all('template[data-page]').map(t=>[t.dataset.page,t]))
-const groups=[['我的习惯','profile'],['共同经历','pixel','valley','origin','history'],['技能与方法','skills','game','archive','compare','workflow','lessons'],['工程档案','projects','guide','tests'],['关于笔记','quick','maintain']]
-const extra=[...pages.keys()].filter(k=>k.startsWith('note-'))
+const groups=[['我的习惯','profile'],['共同经历','book','pixel','lab','valley','team','origin'],['技能与方法','skills','research-and-verify','deliver-in-stages','game','archive','compare-visual-samples','pixel-assets','compare','verify','workflow','lessons'],['工程档案','projects','plates','design','guide','tests','history'],['关于笔记','quick','maintain']]
+const extra=[...pages.keys()].filter(k=>!groups.some(g=>g.includes(k)))
 if(extra.length)groups.push(['后续笔记',...extra])
 const screenBox=$('#screen'), finder=$('#finder')
 const elem=(name,parent,text='')=>{const a=document.createElement(name);a.textContent=text;parent.append(a);return a}
@@ -154,6 +179,24 @@ for(let i=1;i<=8;i++){
   const b=elem('button',$('.versions'),i);b.title='切到第 '+i+' 版';b.setAttribute('aria-label',b.title);b.onclick=()=>show(i)
 }
 show(8)
+function filterBook(part){
+  const items=all('#article [data-filter]')
+  const current=items.find(a=>a.dataset.filter===part)||items[0]
+  const code=current.dataset.filter
+  current.setAttribute('aria-current','true')
+  let total=0,chapters=0
+  for (const ch of all('#article .chapter')){
+    const rows=Array.from(ch.querySelectorAll('[data-tags]'))
+    for(const row of rows)row.hidden=code!=='0'&&!row.dataset.tags.split(' ').includes(code)
+    const n=rows.filter(r=>!r.hidden).length
+    ch.hidden=!n
+    ch.querySelector('details').open=code!=='0'&&n>0
+    if(code!=='0')ch.querySelector('summary').textContent='相关的 '+n+' 节'
+    if(n)chapters++
+    total+=n
+  }
+  $('#count').textContent=(code==='0'?'全部经历':current.textContent)+'　·　'+chapters+' 章，'+total+' 节'
+}
 function route(){
   let [id,part]=location.hash.slice(1).split('/')
   if(!pages.has(id))id='home'
@@ -163,7 +206,7 @@ function route(){
     const current=a.textContent===group||(group==='技能与方法'&&a.hash==='#skills')
     a.classList.toggle('current',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
   })
-  $('#home').hidden=!!t;$('#reader').hidden=!t
+  $('#frontPage').hidden=!!t;$('#reader').hidden=!t
   document.title=t?t.dataset.title+' · 我和 AI 的手记':'我和 AI 的手记'
   $('#article').replaceChildren();$('#toc').replaceChildren()
   if(t){
@@ -182,14 +225,25 @@ function route(){
       el.tabIndex=0;el.setAttribute('role','button');el.title='放大查看原图'
       el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}
     }
-    if(id==='projects'&&part!==undefined){
+    if(id==='book')filterBook(part)
+    if(part!==undefined&&/^\d+\.\d+$/.test(part)){
+      const dest=all('#article [data-section]').find(h=>h.dataset.section===part)
+      if(dest){
+        dest.classList.add('marked')
+        const go=()=>{if(dest.isConnected)dest.scrollIntoView({block:'start',behavior:'instant'})}
+        requestAnimationFrame(go)
+        Promise.allSettled(all('#article img').map(i=>i.decode())).then(go)
+      }
+    }
+    if((id==='projects'||id==='skills'||id==='plates')&&part!==undefined){
       const list=all('#article h2')
       if(list[Number(part)]){
-        all('#article img').forEach(im=>im.style.aspectRatio=im.getAttribute('src').endsWith('Welcome.png')?'3':'16/9')
+        if(id==='projects')all('#article img').forEach(im=>im.style.aspectRatio=im.getAttribute('src').endsWith('Welcome.png')?'3':'16/9')
         requestAnimationFrame(()=>list[Number(part)].scrollIntoView({block:'start'}))
       }
     }
   }
+  $('#article').dataset.route=location.hash.slice(1)
   window.scrollTo({top:0,behavior:'instant'})
 }
 const index=[...pages].map(([id,t])=>({id,title:t.dataset.title,text:t.content.textContent.replace(/\s+/g,' ').trim()}))

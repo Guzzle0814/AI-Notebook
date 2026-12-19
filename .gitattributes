@@ -5,6 +5,10 @@
 *.yaml text eol=lf
 ai/*.cjs text eol=lf
 ai/*.tsv text eol=lf
+book/*.json text eol=lf
+skills/catalog.json text eol=lf
+.agents/skills/ai-notebook/scripts/*.cjs text eol=lf
+projects/pixel-lab/** -text -diff
 .gitignore text eol=lf
 .gitattributes text eol=lf
 projects/3d/** -text -diff

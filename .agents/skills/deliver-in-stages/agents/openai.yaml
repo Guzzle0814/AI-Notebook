@@ -1,0 +1,4 @@
+interface:
+  display_name: "分阶段交付"
+  short_description: "把已委托的工作拆成可检查的成果，保留可回退版本并实测验收"
+  default_prompt: "用 $deliver-in-stages 完成这次委托，保留原版，实测交付结果。"

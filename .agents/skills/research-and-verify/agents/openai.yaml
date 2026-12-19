@@ -1,0 +1,4 @@
+interface:
+  display_name: "自主研究与实证"
+  short_description: "围绕具体问题自主查证，区分他人经验、实测证据和仍待验证的猜想"
+  default_prompt: "用 $research-and-verify 研究这个问题，比较证据，告诉我哪些还没验证。"

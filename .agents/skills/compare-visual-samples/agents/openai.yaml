@@ -1,0 +1,4 @@
+interface:
+  display_name: "视觉样本对照"
+  short_description: "从参考图中分清个人偏好、镜头和使用场景，用同一任务复核视觉选择"
+  default_prompt: "用 $compare-visual-samples 对照这些样图，在实际使用尺寸下分析取舍。"
